@@ -14,7 +14,8 @@ Interactive (composable 4 in 1) NixOS Wallpaper I promptgrammed to enhance my KD
 ## Plugin Features:
 - Interact with your wallpaper using your mouse and scroll wheel
 - Battery sensitive pause/resume logic settings
-<img width="794" height="730" alt="image" src="https://github.com/user-attachments/assets/76982e43-29e3-42d2-a816-06a62476f5a4" />
+  <img width="1029" height="887" alt="image" src="https://github.com/user-attachments/assets/e7ee408c-a38c-418f-94d4-72b821c47321" />
+
 
 ## default interactive wallpaper.html features:
 Toggle-able *4 in 1* Wallpapers with configurable settings
