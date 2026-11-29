@@ -19,7 +19,8 @@ Interactive (composable 4 in 1) NixOS Wallpaper I promptgrammed to enhance my KD
 
 ## default interactive wallpaper.html features:
 Toggle-able *4 in 1* Wallpapers with configurable settings
-<img width="2519" height="1720" alt="image" src="https://github.com/user-attachments/assets/e62d9b36-343a-42b9-bda2-a8cdf7480bdb" />
+<img width="2519" height="1720" alt="image" src="https://github.com/user-attachments/assets/cf3c458b-a075-4057-b050-ab43decd1677" />
+
 
 
 
