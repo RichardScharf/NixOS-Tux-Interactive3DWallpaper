@@ -1064,6 +1064,48 @@
                     </div>
                 </div>
 
+                <!-- Center Neck / Chin Hold Athlete Toggle & Collapsible Submenu -->
+                <div id="calisthenics-neck-card" class="flex flex-col gap-1.5 bg-white/[0.03] rounded-lg px-2.5 py-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-neutral-300">Center Neck / Chin Athlete</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="toggle-calisthenics-neck-btn" class="mode-btn text-sky-300 font-medium">⟘ Neck: ON</button>
+                            <button data-pin="calisthenicsNeckToggle" class="pin-btn" title="Pin/Unpin Center Neck/Chin Toggle">📌</button>
+                        </div>
+                    </div>
+
+                    <!-- Automatic Submenu: Center Neck / Chin Vertical Offset & Scale -->
+                    <div id="calisthenics-neck-submenu" class="hud-submenu flex flex-col gap-1.5">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">↳ Center Bar Setup</div>
+
+                        <div id="calisthenics-neck-y-wrap" class="flex items-center justify-between gap-2">
+                            <span class="text-neutral-300">Vertical Lift</span>
+                            <div class="flex items-center gap-1.5">
+                                <input id="calisthenics-neck-y-slider" type="range" min="-0.50" max="3.00" step="0.05" value="0.00" class="hud-slider w-16 cursor-pointer" />
+                                <span id="calisthenics-neck-y-readout" class="mono text-sky-300 font-medium w-10 text-right">0.00</span>
+                                <label class="wheel-check-label" title="Control Center Neck/Chin Vertical Lift with Mouse Wheel">
+                                    <input type="checkbox" data-wheel-slider="calisthenicsNeckY" class="wheel-checkbox" />
+                                    <span>🖱️</span>
+                                </label>
+                                <button data-pin="calisthenicsNeckY" class="pin-btn" title="Pin/Unpin Neck/Chin Vertical Lift">📌</button>
+                            </div>
+                        </div>
+
+                        <div id="calisthenics-neck-scale-wrap" class="flex items-center justify-between gap-2">
+                            <span class="text-neutral-300">Center Scale</span>
+                            <div class="flex items-center gap-1.5">
+                                <input id="calisthenics-neck-scale-slider" type="range" min="0.15" max="0.85" step="0.01" value="0.34" class="hud-slider w-16 cursor-pointer" />
+                                <span id="calisthenics-neck-scale-readout" class="mono text-sky-300 font-medium w-10 text-right">0.34</span>
+                                <label class="wheel-check-label" title="Control Center Neck/Chin Scale with Mouse Wheel">
+                                    <input type="checkbox" data-wheel-slider="calisthenicsNeckScale" class="wheel-checkbox" />
+                                    <span>🖱️</span>
+                                </label>
+                                <button data-pin="calisthenicsNeckScale" class="pin-btn" title="Pin/Unpin Neck/Chin Scale">📌</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Fill Look: Silhouette vs Hologram -->
                 <div id="calisthenics-style-wrap" class="flex items-center justify-between gap-2 bg-white/[0.03] rounded-lg px-2.5 py-1.5">
                     <span class="text-neutral-300">Athlete Fill Style</span>
@@ -1073,7 +1115,7 @@
                     </div>
                 </div>
 
-                <!-- Skill Transitions (Left: Planche <-> HSPU | Top: Rings 4-Skill Cycle | Right: Front Lever <-> Back Lever) -->
+                <!-- Skill Transitions (Left: Planche <-> HSPU | Top: Rings 4-Skill | Mid: Neck <-> Chin | Right: Front <-> Back Lever) -->
                 <div id="calisthenics-skills-wrap" class="flex flex-col gap-1.5 bg-white/[0.03] rounded-lg px-2.5 py-2">
                     <div class="flex items-center justify-between">
                         <span class="text-neutral-300">Skill Transitions</span>
@@ -1082,6 +1124,7 @@
                     <div class="flex flex-wrap items-center gap-1 pt-0.5">
                         <button id="calisthenics-left-skill-btn" class="mode-btn text-sky-300 font-medium" title="Transition Left Athlete: Full Planche Push-Ups ⟷ Deep Handstand Push-Ups">L: Planche</button>
                         <button id="calisthenics-rings-skill-btn" class="mode-btn text-sky-300 font-medium" title="Cycle Top Rings Athlete: Iron Cross → Maltese → Inverted Cross → Victorian">T: Maltese</button>
+                        <button id="calisthenics-neck-skill-btn" class="mode-btn text-sky-300 font-medium" title="Transition Center Athlete: Neck Hold ⟷ Shaolin Chin Hold">M: Neck Hold</button>
                         <button id="calisthenics-right-skill-btn" class="mode-btn text-sky-300 font-medium" title="Transition Right Athlete: Front Lever Pull-Ups ⟷ Back Lever">R: Front Lever</button>
                     </div>
                 </div>
@@ -1177,6 +1220,7 @@
             snowEnabled: true,              // true | false (Enable winter NixOS lambda snowfall)
             calisthenicsEnabled: true,      // true | false (Enable 3D Calisthenics Skill Overlays)
             calisthenicsRingsEnabled: true, // true | false (Enable Top Ceiling Rings Athlete over NixOS logo)
+            calisthenicsNeckEnabled: true,  // true | false (Enable Bottom-Center Neck/Chin Hold Athlete)
 
             // --- Scene & Centerpiece Defaults ---
             colorTheme: 'blue',             // 'red' | 'blue' (Synchronizes Main Logo, Backdrop & Background)
@@ -1220,11 +1264,14 @@
             calisthenicsUseBlackFill: true, // true = Solid Black Silhouette ('silhouette'), false = Scanline Hologram ('hologram')
             calisthenicsGlitchDrive: 1.00,  // 0.20 .. 1.80 (Rim & glitch shard intensity)
             calisthenicsSpacing: 6.85,      // 3.00 .. 9.00 (Horizontal corner offset for lower-left & lower-right stations)
-            calisthenicsScale: 0.34,        // 0.18 .. 0.85 (Compact corner scale resting on the snowbank)
+            calisthenicsScale: 0.25,        // 0.18 .. 0.85 (Compact corner scale resting on the snowbank)
             calisthenicsRingsDefaultSkill: 1, // 0 = Iron Cross, 1 = Maltese (default), 2 = Inv. Cross, 3 = Victorian
             calisthenicsRingsHangDrop: 0.00,  // -1.00 .. 4.50 (Vertical hang drop from ceiling)
             calisthenicsRingsHangX: 0.00,     // -7.50 .. 7.50 (Horizontal hang offset along ceiling)
-            calisthenicsRingsScale: 0.34,     // 0.15 .. 0.85 (Independent scale for Ceiling Rings athlete)
+            calisthenicsRingsScale: 0.33,     // 0.15 .. 0.85 (Independent scale for Ceiling Rings athlete)
+            calisthenicsNeckDefaultSkill: 0,  // 0 = Neck Hold (default), 1 = Shaolin Chin Hold
+            calisthenicsNeckVerticalOffset: 0.00, // -0.50 .. 3.00 (Vertical lift above bottom snowbank)
+            calisthenicsNeckScale: 0.35,      // 0.15 .. 0.85 (Independent scale for Center Neck/Chin athlete)
 
             hudVisibilityMode: 'always',    // 'always' | 'hover' | 'proximity' | 'click' | 'gear'
             hudMenuOpenByDefault: false,    // true | false (Start with the Settings dropdown open)
@@ -1235,7 +1282,8 @@
             //  'snowPileContribution', 'snowDecayTime', 'snowMaxLambdas', 'snowLambdasPerFlake',
             //  'snowMicroShrinkTime', 'snowMicroDecayTime', 'snowMicroMaxCount',
             //  'calisthenicsDrive', 'calisthenicsSpacing', 'calisthenicsScale',
-            //  'calisthenicsRingsDrop', 'calisthenicsRingsX', 'calisthenicsRingsScale')
+            //  'calisthenicsRingsDrop', 'calisthenicsRingsX', 'calisthenicsRingsScale',
+            //  'calisthenicsNeckY', 'calisthenicsNeckScale')
             wheelControlledSliders: [
                 'radius',
                 'snowForcefield'
@@ -1247,7 +1295,8 @@
             // 'mainLogoToggle', 'backdropToggle', 'backdropPulse', 'backdropPulseSpeed', 'backdropSpeed',
             // 'backdropSpacing', 'backdropBoresight', 'backdropGrid',
             // 'calisthenicsToggle', 'calisthenicsRingsToggle', 'calisthenicsRingsPos',
-            // 'calisthenicsRingsScale', 'calisthenicsStyle', 'calisthenicsSkills',
+            // 'calisthenicsRingsScale', 'calisthenicsNeckToggle', 'calisthenicsNeckY', 'calisthenicsNeckScale',
+            // 'calisthenicsStyle', 'calisthenicsSkills',
             // 'calisthenicsDrive', 'calisthenicsSpacing', 'calisthenicsScale',
             // 'theme', 'tightness', 'radius', 'bgGlow', 'viewMode',
             // 'snowToggle', 'snowIntensity', 'snowForcefield', 'snowColor', 'snowRotation', 'snow3DDepth',
@@ -6127,7 +6176,15 @@
              */
             getStationSnowProfileAtWorldX(worldX, defaultMaxHeight, forceFullStrength = false) {
                 if (!this.isBuilt || (!forceFullStrength && (!this.rootGroup.visible || this.visibilityAlpha <= 0.01))) {
-                    return { minCoverH: 0.0, maxCapH: defaultMaxHeight, stationWeight: 0.0 };
+                    return {
+                        minCoverH: 0.0,
+                        maxCapH: defaultMaxHeight,
+                        stationWeight: 0.0,
+                        plCoverH: 0.0,
+                        plSlopeW: 0.0,
+                        flCoverH: 0.0,
+                        flSlopeW: 0.0
+                    };
                 }
 
                 const s = Math.max(0.15, this.config.globalScale);
@@ -6155,42 +6212,37 @@
                 const flMinX = flOriginX - 3.78 * s;
                 const flMaxX = flOriginX + 2.56 * s;
 
-                // Very small edge feather (0.14 world units instead of 1.15) so there is no wide buffer zone in front of the mats
-                const feather = 0.14;
-                let weightL = 0.0;
-                if (worldX >= plMinX - feather && worldX <= plMaxX + feather) {
-                    if (worldX >= plMinX && worldX <= plMaxX) {
-                        weightL = 1.0;
-                    } else if (worldX < plMinX) {
-                        weightL = 1.0 - (plMinX - worldX) / feather;
-                    } else {
-                        weightL = 1.0 - (worldX - plMaxX) / feather;
-                    }
-                    weightL = weightL * weightL * (3.0 - 2.0 * weightL);
-                }
+                // Quintic smootherstep band helper (C2-continuous shoulders for crease-free snow slopes)
+                const evalBand = (x, lo, hi, feather) => {
+                    if (x < lo - feather || x > hi + feather) return 0.0;
+                    if (x >= lo && x <= hi) return 1.0;
+                    const t = x < lo ? 1.0 - (lo - x) / feather : 1.0 - (x - hi) / feather;
+                    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+                };
 
-                let weightR = 0.0;
-                if (worldX >= flMinX - feather && worldX <= flMaxX + feather) {
-                    if (worldX >= flMinX && worldX <= flMaxX) {
-                        weightR = 1.0;
-                    } else if (worldX < flMinX) {
-                        weightR = 1.0 - (flMinX - worldX) / feather;
-                    } else {
-                        weightR = 1.0 - (worldX - flMaxX) / feather;
-                    }
-                    weightR = weightR * weightR * (3.0 - 2.0 * weightR);
-                }
-
+                // Tight feather (0.14) keeps λ-shard melt zones strictly on the mats;
+                // Wide feather (1.18) creates seamless S-curve snowbank slopes into and out of the bases
+                const tightFeather = 0.14;
+                const slopeFeather = 1.18;
                 const vis = forceFullStrength ? 1.0 : this.visibilityAlpha;
-                const wL = weightL * vis;
-                const wR = weightR * vis;
+
+                const wL = evalBand(worldX, plMinX, plMaxX, tightFeather) * vis;
+                const wR = evalBand(worldX, flMinX, flMaxX, tightFeather) * vis;
+                const plSlopeW = evalBand(worldX, plMinX, plMaxX, slopeFeather) * vis;
+                const flSlopeW = evalBand(worldX, flMinX, flMaxX, slopeFeather) * vis;
+
                 const stationWeight = Math.max(wL, wR);
-                const targetStationCap = weightL >= weightR ? plCapH : flCapH;
+                const plCapBlend = THREE.MathUtils.lerp(defaultMaxHeight, Math.min(defaultMaxHeight, plCapH), plSlopeW);
+                const flCapBlend = THREE.MathUtils.lerp(defaultMaxHeight, Math.min(defaultMaxHeight, flCapH), flSlopeW);
 
                 return {
                     minCoverH: plCoverH * wL + flCoverH * wR,
-                    maxCapH: THREE.MathUtils.lerp(defaultMaxHeight, Math.min(defaultMaxHeight, targetStationCap), stationWeight),
-                    stationWeight
+                    maxCapH: Math.min(plCapBlend, flCapBlend),
+                    stationWeight,
+                    plCoverH,
+                    plSlopeW,
+                    flCoverH,
+                    flSlopeW
                 };
             }
 
@@ -7964,6 +8016,1433 @@
         window.CalisthenicsRingsOverlay = CalisthenicsRingsOverlay;
 
         // ============================================================================
+        // 1F. CALISTHENICS CENTER NECK / CHIN HOLD OVERLAY (Theme-Adaptive GPU-Skinned)
+        // ============================================================================
+        class CalisthenicsNeckChinOverlay {
+            constructor(scene, camera, sharedUniforms, options = {}) {
+                this.scene = scene;
+                this.camera = camera;
+                this.sharedUniforms = sharedUniforms;
+                this.qualityLevel = 'high';
+
+                this.config = Object.assign({
+                    position: new THREE.Vector3(0, -4.06, 0),
+                    globalScale: 0.34,
+                    verticalOffset: 0.00,
+                    initialSkill: 0, // 0: Neck Hold (default), 1: Chin Hold
+                    hoverRadiusWorld: 3.85,
+                    useBlackFill: true,
+                    glitchDrive: 1.00
+                }, options);
+
+                this.visibilityAlpha = options.enabled !== false ? 1.0 : 0.0;
+                this.skillNames = ['Neck Hold', 'Chin Hold'];
+
+                // 27 2D affine bones:
+                //  0:StraightBar (Tier 1 — behind athlete in Neck Hold, in front of throat in Chin Hold)
+                //  1:LUpArm    2:LForearm   3:LHand     4:LShCap
+                //  5:RUpArm    6:RForearm   7:RHand     8:RShCap
+                //  9:LMudra   10:RMudra    (Hollow Jnana Mudra hands for Chin Hold)
+                // 11:NeckTorso 12:NeckHead 13:MonkTorso 14:MonkHead
+                // 15:Pelvis    16:LThigh   17:LShin     18:RThigh   19:RShin (Articulated legs)
+                // 20:FGChinHook 21:FGLotusCross 22:FGLGrip 23:FGRGrip (Tier 3)
+                // 24:LFoot     25:RFoot    (Symmetrical frontal pointed feet for Neck Hold)
+                // 26:FGUpturnedJaw         (Tier 3 — subtle faded underside jawline for skyward head tilt)
+                this.BONE_COUNT = 27;
+                this.boneTR = Array.from({ length: this.BONE_COUNT }, () => new THREE.Vector4(0, 0, 1, 0));
+                this.boneSV = Array.from({ length: this.BONE_COUNT }, () => new THREE.Vector4(1, 1, 0, 0));
+
+                // Shared uniforms linked to Main Scene ray, wireframe radius, pulse waves, and color theme
+                this.uniforms = {
+                    uBoneTR:       { value: this.boneTR },
+                    uBoneSV:       { value: this.boneSV },
+                    uRayOrigin:    sharedUniforms.uRayOrigin,
+                    uRayDir:       sharedUniforms.uRayDir,
+                    uStrokeRadius: sharedUniforms.uRadius,
+                    uColorTheme:   sharedUniforms.uColorTheme,
+                    uHasPulses:    sharedUniforms.uHasPulses,
+                    uPulseCenters: sharedUniforms.uPulseCenters,
+                    uPulseParams:  sharedUniforms.uPulseParams,
+                    uBlackFill:    { value: this.config.useBlackFill ? 1.0 : 0.0 },
+                    uOverlayAlpha: { value: this.visibilityAlpha },
+                    uTime:         { value: 0.0 },
+                    uEnergy:       { value: 0.0 },
+                    uDrive:        { value: this.config.glitchDrive },
+                    uJawFade:      { value: 1.0 },
+                    uLotusFade:    { value: 0.0 },
+                    uChinFade:     { value: 0.0 },
+                    // Frame-constant palette uniforms (matching CalisthenicsDualOverlay & RingsOverlay)
+                    uCoreDeep:     { value: new THREE.Color() },
+                    uCorePlasma:   { value: new THREE.Color() },
+                    uCoreScan:     { value: new THREE.Color() },
+                    uRimBaseIdle:  { value: new THREE.Color() },
+                    uRimHot:       { value: new THREE.Color() },
+                    uRimPeak:      { value: new THREE.Color() },
+                    uRimBaseAlpha: { value: 0.65 },
+                    uHaloBase:     { value: new THREE.Color() },
+                    uHaloHot:      { value: new THREE.Color() },
+                    uHaloBaseAlpha:{ value: 0.08 }
+                };
+
+                this._paletteTmpA = new THREE.Color();
+                this._paletteTmpB = new THREE.Color();
+                this._lastPaletteTheme = -1.0;
+                this._lastPaletteBlack = -1.0;
+                this._redThemeColor = new THREE.Color(0xff2828);
+                this._blueThemeColor = new THREE.Color(0x4db8ff);
+                this._activeThemeColor = new THREE.Color();
+
+                this.rootGroup = new THREE.Group();
+                this.rootGroup.name = 'CalisthenicsNeckChinOverlayGroup';
+                this.rootGroup.visible = options.enabled !== false;
+                this.scene.add(this.rootGroup);
+
+                this._disposables = [];
+                this._raycaster = new THREE.Raycaster();
+                this._zeroPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+                this._pointerNDC = new THREE.Vector2(-99, -99);
+                this._lastPointerNDC = new THREE.Vector2(-999, -999);
+                this._pointerWorld = new THREE.Vector3(-999, -999, 0);
+                this._idleKinematicsAccum = 0.0;
+
+                // Native anatomical limb lengths
+                this.UP_ARM_LEN = 0.78;
+                this.LO_ARM_LEN = 0.74;
+                this.THIGH_LEN  = 0.96;
+                this.SHIN_LEN   = 1.18;
+                this._barInFront = false;
+
+                const startSkill = ((Math.round(this.config.initialSkill) % 2) + 2) % 2;
+                this.state = {
+                    mode: 'IDLE',
+                    isHovering: false,
+                    proximity: 0.0,
+                    smoothedProximity: 0.0,
+                    energy: 0.0,
+                    transitionMix: startSkill,
+                    altSkillTarget: startSkill,
+                    pendingSkillTarget: null
+                };
+
+                this.isBuilt = false;
+                if (options.enabled !== false) {
+                    this.ensureBuilt();
+                }
+            }
+
+            ensureBuilt() {
+                if (this.isBuilt) return;
+                this.isBuilt = true;
+
+                this._buildBatchedMeshes();
+                this._updateLayout();
+                this._syncPaletteUniforms(
+                    this.sharedUniforms.uColorTheme.value,
+                    this.uniforms.uBlackFill.value
+                );
+                this._applyKinematics(0.0, 0.0);
+                this.applyQualityPreset(this.qualityLevel);
+            }
+
+            _syncPaletteUniforms(themeMix, blackFill) {
+                if (
+                    Math.abs(themeMix - this._lastPaletteTheme) < 0.0002 &&
+                    Math.abs(blackFill - this._lastPaletteBlack) < 0.0002
+                ) {
+                    return;
+                }
+                this._lastPaletteTheme = themeMix;
+                this._lastPaletteBlack = blackFill;
+
+                const u = this.uniforms;
+                const tmpA = this._paletteTmpA;
+                const tmpB = this._paletteTmpB;
+                const lerpRGB = (out, r0, g0, b0, r1, g1, b1, t) => {
+                    out.setRGB(r0 + (r1 - r0) * t, g0 + (g1 - g0) * t, b0 + (b1 - b0) * t);
+                };
+
+                // Hologram Core Palette (Red -> NixOS Blue)
+                lerpRGB(u.uCoreDeep.value,   0.09, 0.010, 0.014,  0.012, 0.036, 0.085, themeMix);
+                lerpRGB(u.uCorePlasma.value, 0.36, 0.025, 0.030,  0.100, 0.280, 0.560, themeMix);
+                lerpRGB(u.uCoreScan.value,   0.18, 0.018, 0.020,  0.160, 0.420, 0.720, themeMix);
+
+                // Rim Palette (Red -> NixOS Blue, plus Hologram -> Silhouette idle blend)
+                lerpRGB(tmpA, 0.86, 0.09, 0.08,  0.42, 0.72, 0.94, themeMix);
+                lerpRGB(tmpB, 0.50, 0.05, 0.055, 0.26, 0.46, 0.78, themeMix);
+                u.uRimBaseIdle.value.copy(tmpA).lerp(tmpB, blackFill);
+                lerpRGB(u.uRimHot.value,  1.00, 0.18, 0.09,  0.49, 0.80, 0.98, themeMix);
+                lerpRGB(u.uRimPeak.value, 1.00, 0.55, 0.30,  0.86, 0.97, 1.00, themeMix);
+                u.uRimBaseAlpha.value = 0.90 + (0.65 - 0.90) * blackFill;
+
+                // Halo Palette
+                lerpRGB(u.uHaloBase.value, 0.68, 0.03, 0.03,  0.14, 0.36, 0.76, themeMix);
+                lerpRGB(u.uHaloHot.value,  1.00, 0.12, 0.05,  0.45, 0.80, 1.00, themeMix);
+                u.uHaloBaseAlpha.value = 0.16 + (0.08 - 0.16) * blackFill;
+            }
+
+            applyQualityPreset(level) {
+                this.qualityLevel = level;
+                if (!this.isBuilt) return;
+                const showOuterHalo = (level === 'high');
+                const showAura = !this.config.useBlackFill && (level === 'high');
+
+                this.rootGroup.traverse((obj) => {
+                    if (obj.userData && obj.userData.isHaloPass) {
+                        obj.visible = showOuterHalo;
+                    }
+                });
+                if (this.auraMesh) {
+                    this.auraMesh.visible = showAura;
+                }
+            }
+
+            getSkillLabel() {
+                const goal = this.state.pendingSkillTarget !== null
+                    ? this.state.pendingSkillTarget
+                    : this.state.altSkillTarget;
+                const idx = ((Math.round(goal) % 2) + 2) % 2;
+                return `M: ${this.skillNames[idx]}`;
+            }
+
+            isActiveOrTransitioning() {
+                if (!this.isBuilt || !this.rootGroup.visible || this.visibilityAlpha <= 0.01) return false;
+                return this.state.mode === 'TRANS';
+            }
+
+            onPointerMove(ndcX, ndcY, sharedRay = null) {
+                if (!this.isBuilt || !this.rootGroup.visible || this.visibilityAlpha <= 0.01) return;
+                let ray = sharedRay;
+                if (!ray) {
+                    this._pointerNDC.set(ndcX, ndcY);
+                    this._raycaster.setFromCamera(this._pointerNDC, this.camera);
+                    ray = this._raycaster.ray;
+                }
+
+                if (ray.intersectPlane(this._zeroPlane, this._pointerWorld)) {
+                    const invS = 1.0 / Math.max(0.15, this.config.globalScale);
+                    const lx = (this._pointerWorld.x - this.config.position.x) * invS;
+                    const ly = (this._pointerWorld.y - this.config.position.y) * invS;
+                    const dist = Math.hypot(lx, ly - 0.20);
+                    const s = this.state;
+                    if (dist <= this.config.hoverRadiusWorld) {
+                        s.isHovering = true;
+                        s.proximity = Math.pow(1.0 - Math.min(1.0, dist / this.config.hoverRadiusWorld), 1.15);
+                    } else {
+                        s.isHovering = false;
+                        s.proximity = 0.0;
+                    }
+                }
+            }
+
+            onPointerClick(ndcX, ndcY, sharedRay = null) {
+                if (!this.isBuilt || this.visibilityAlpha <= 0.01 || !this.rootGroup.visible) return null;
+                this.onPointerMove(ndcX, ndcY, sharedRay);
+                if (this.state.isHovering) {
+                    this.cycleSkill();
+                    return 'neckChin';
+                }
+                return null;
+            }
+
+            cycleSkill(explicitIdx = null) {
+                this.ensureBuilt();
+                const s = this.state;
+                const transRem = s.altSkillTarget - s.transitionMix;
+                const isTrans = Math.abs(transRem) > 0.001;
+
+                // Limit to at most ONE queued follow-up transition
+                if (s.pendingSkillTarget !== null || transRem > 1.001) return;
+
+                const baseTarget = Math.round(s.altSkillTarget);
+                const cur = ((baseTarget % 2) + 2) % 2;
+                let next;
+                if (explicitIdx !== null && explicitIdx >= 0 && explicitIdx < 2) {
+                    if (explicitIdx === cur) return;
+                    next = baseTarget + 1;
+                } else {
+                    next = baseTarget + 1;
+                }
+
+                if (isTrans) {
+                    s.pendingSkillTarget = next;
+                } else {
+                    s.altSkillTarget = next;
+                    s.pendingSkillTarget = null;
+                    s.mode = 'TRANS';
+                }
+            }
+
+            /**
+             * Anchors the Neck/Chin Hold station dead-center (x = 0.0) between Planche and Front Lever,
+             * directly beneath the default Ceiling Rings athlete position, resting flush on the bottom snowbank.
+             */
+            _updateLayout() {
+                if (!this.isBuilt) return;
+                const s = Math.max(0.15, this.config.globalScale);
+                const fovDeg = (this.camera && this.camera.fov) ? this.camera.fov : 28;
+                const halfH = Math.tan(THREE.MathUtils.degToRad(fovDeg) * 0.5) * 20.4;
+
+                // Base plate bottom is at local y = -2.90; anchor flush with the Z = 0.0 ground/snowbank line
+                const snowbankSurfaceY = -halfH + 0.04;
+                const worldAnchorY = snowbankSurfaceY + 2.90 * s + this.config.verticalOffset;
+
+                this.config.position.set(0.0, worldAnchorY, 0.0);
+                this.rootGroup.position.copy(this.config.position);
+                this.rootGroup.scale.set(s, s, 1);
+                this._idleKinematicsAccum = 99.0;
+            }
+
+            /**
+             * Returns snowbank cover/cap height over the center base plate so the snow smoothly blankets
+             * the matte base plate while keeping the freestanding pull-up rack and athlete's feet crisp.
+             */
+            getStationSnowProfileAtWorldX(worldX, defaultMaxHeight, forceFullStrength = false) {
+                if (!this.isBuilt || (!forceFullStrength && (!this.rootGroup.visible || this.visibilityAlpha <= 0.01))) {
+                    return { minCoverH: 0.0, maxCapH: defaultMaxHeight, stationWeight: 0.0, coverH: 0.0, slopeWeight: 0.0 };
+                }
+                const groundContact = THREE.MathUtils.clamp(1.0 - Math.max(0.0, this.config.verticalOffset) / 0.45, 0.0, 1.0);
+                if (groundContact <= 0.01) {
+                    return { minCoverH: 0.0, maxCapH: defaultMaxHeight, stationWeight: 0.0, coverH: 0.0, slopeWeight: 0.0 };
+                }
+
+                const s = Math.max(0.15, this.config.globalScale);
+                const driftRipple = (
+                    0.022 * Math.sin(worldX * 0.90 + 0.3) +
+                    0.012 * Math.cos(worldX * 1.85 - 0.6)
+                ) * s;
+
+                // Base plate top is 0.52*s above ground; cover cleanly at ~0.62*s and cap at ~0.76*s
+                const coverH = Math.max(0.05, (0.62 + driftRipple * 0.65) * s);
+                const capH   = Math.max(coverH + 0.04 * s, (0.76 + driftRipple * 0.80) * s);
+
+                const minX = -2.58 * s;
+                const maxX =  2.58 * s;
+                const evalBand = (x, lo, hi, feather) => {
+                    if (x < lo - feather || x > hi + feather) return 0.0;
+                    if (x >= lo && x <= hi) return 1.0;
+                    const t = x < lo ? 1.0 - (lo - x) / feather : 1.0 - (x - hi) / feather;
+                    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+                };
+
+                const vis = (forceFullStrength ? 1.0 : this.visibilityAlpha) * groundContact;
+                const stationWeight = evalBand(worldX, minX, maxX, 0.14) * vis;
+                const slopeWeight = evalBand(worldX, minX, maxX, 1.18) * vis;
+                return {
+                    minCoverH: coverH * stationWeight,
+                    maxCapH: THREE.MathUtils.lerp(defaultMaxHeight, Math.min(defaultMaxHeight, capH), slopeWeight),
+                    stationWeight,
+                    coverH,
+                    slopeWeight
+                };
+            }
+
+            _barY() {
+                return 1.72;
+            }
+
+            _smoothPoly(pts, iterations = 1) {
+                let cur = pts.map(p => [p[0], p[1], p[2] || 0]);
+                for (let it = 0; it < iterations; it++) {
+                    const next = [];
+                    const n = cur.length;
+                    for (let i = 0; i < n; i++) {
+                        const a = cur[i], b = cur[(i + 1) % n];
+                        next.push(a[2] === 1 ? [a[0], a[1], 1] : [0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1], 0]);
+                        if (b[2] !== 1) next.push([0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1], 0]);
+                    }
+                    cur = next;
+                }
+                return cur.map(p => [p[0], p[1]]);
+            }
+
+            _offsetPoly(pts, offset) {
+                if (Math.abs(offset) < 1e-5) return pts;
+                const n = pts.length;
+                let area = 0;
+                for (let i = 0; i < n; i++) {
+                    const a = pts[i], b = pts[(i + 1) % n];
+                    area += a[0] * b[1] - b[0] * a[1];
+                }
+                const wind = area >= 0 ? 1 : -1;
+                const out = [];
+
+                for (let i = 0; i < n; i++) {
+                    const prev = pts[(i - 1 + n) % n], curr = pts[i], next = pts[(i + 1) % n];
+                    let dx1 = curr[0] - prev[0], dy1 = curr[1] - prev[1];
+                    const l1 = Math.hypot(dx1, dy1) || 1e-6; dx1 /= l1; dy1 /= l1;
+                    let dx2 = next[0] - curr[0], dy2 = next[1] - curr[1];
+                    const l2 = Math.hypot(dx2, dy2) || 1e-6; dx2 /= l2; dy2 /= l2;
+
+                    const nx1 = dy1 * wind, ny1 = -dx1 * wind;
+                    const nx2 = dy2 * wind, ny2 = -dx2 * wind;
+                    const cross = dx1 * dy2 - dy1 * dx2;
+                    const dotN = nx1 * nx2 + ny1 * ny2;
+
+                    if (offset > 0 && cross * wind > 0 && dotN < 0.72) {
+                        out.push([curr[0] + nx1 * offset, curr[1] + ny1 * offset]);
+                        out.push([curr[0] + nx2 * offset, curr[1] + ny2 * offset]);
+                    } else {
+                        let bx = nx1 + nx2, by = ny1 + ny2;
+                        const bLen = Math.hypot(bx, by);
+                        if (bLen < 1e-4) {
+                            out.push([curr[0] + nx1 * offset, curr[1] + ny1 * offset]);
+                        } else {
+                            bx /= bLen; by /= bLen;
+                            const miter = Math.min(offset * 1.18, offset / Math.max(0.55, nx1 * bx + ny1 * by));
+                            out.push([curr[0] + bx * miter, curr[1] + by * miter]);
+                        }
+                    }
+                }
+                return out;
+            }
+
+            _shapeGeo(pts) {
+                const s = new THREE.Shape();
+                s.moveTo(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]);
+                s.closePath();
+                return new THREE.ShapeGeometry(s);
+            }
+
+            _mergeSkinned(items) {
+                const nonIdx = [];
+                let totalVerts = 0;
+                for (let i = 0; i < items.length; i++) {
+                    const src = items[i].geo;
+                    const g = src.index ? src.toNonIndexed() : src;
+                    if (g !== src) src.dispose();
+                    const count = g.attributes.position.count;
+                    totalVerts += count;
+                    nonIdx.push({ g, count, bone: items[i].bone });
+                }
+
+                const pos = new Float32Array(totalVerts * 3);
+                const boneIdx = new Float32Array(totalVerts);
+
+                let offset = 0;
+                for (let i = 0; i < nonIdx.length; i++) {
+                    const { g, count, bone } = nonIdx[i];
+                    pos.set(g.attributes.position.array, offset * 3);
+                    boneIdx.fill(bone, offset, offset + count);
+                    offset += count;
+                    g.dispose();
+                }
+
+                const merged = new THREE.BufferGeometry();
+                merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                merged.setAttribute('aBoneIndex', new THREE.BufferAttribute(boneIdx, 1));
+                this._disposables.push(merged);
+                return merged;
+            }
+
+            _makeTierMaterials(refCore, refRim, refHalo, baseAlpha) {
+                const skinHeader = `
+                    #define BONE_COUNT ${this.BONE_COUNT}
+                    attribute float aBoneIndex;
+                    uniform vec4 uBoneTR[BONE_COUNT];
+                    uniform vec4 uBoneSV[BONE_COUNT];
+                `;
+                const skinTransform = `
+                    int b = int(aBoneIndex + 0.5);
+                    vec4 tr = uBoneTR[b];
+                    vec4 sv = uBoneSV[b];
+                    if (sv.z <= 0.001) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+                    vec2 p = position.xy * sv.xy;
+                    vec2 lp = vec2(p.x * tr.z - p.y * tr.w, p.x * tr.w + p.y * tr.z) + tr.xy;
+                    vec4 wp = modelMatrix * vec4(lp, 0.0, 1.0);
+                    gl_Position = projectionMatrix * viewMatrix * wp;
+                `;
+                const rayAndPulseProximity = `
+                    vec3 op = wp.xyz - uRayOrigin;
+                    float dRay = length(wp.xyz - (uRayOrigin + uRayDir * dot(op, uRayDir)));
+                    float hm = 1.0 - smoothstep(uStrokeRadius * 0.16, uStrokeRadius * 1.35, dRay);
+                    hm = hm > 0.001 ? pow(clamp(hm, 0.0, 1.0), 1.35) : 0.0;
+                    float pulseBoost = 0.0;
+                    if (uHasPulses > 0.5) {
+                        for (int w = 0; w < 4; w++) {
+                            float wIntensity = uPulseParams[w].z;
+                            if (wIntensity > 0.005) {
+                                float dist = length(wp.xy - uPulseCenters[w].xy);
+                                float ringDiff = abs(dist - uPulseParams[w].x);
+                                float bandW = uPulseParams[w].y;
+                                if (ringDiff < bandW) {
+                                    float pp = 1.0 - ringDiff / bandW;
+                                    pulseBoost += pp * pp * wIntensity;
+                                }
+                            }
+                        }
+                    }
+                    vHoverMask = clamp(hm + pulseBoost * 0.75, 0.0, 1.0);
+                `;
+                const edgeFadeExpr = `
+                    if (b == 20) {
+                        vEdgeFade = smoothstep(0.13, 0.02, position.y) * uChinFade;
+                    } else if (b == 21) {
+                        vEdgeFade = smoothstep(-0.56, -0.22, position.x) * smoothstep(-0.58, -0.44, position.y) * uLotusFade;
+                    } else if (b == 26) {
+                        vEdgeFade = smoothstep(0.32, 0.21, position.y) * smoothstep(0.21, 0.13, abs(position.x)) * uJawFade * 0.82;
+                    } else {
+                        vEdgeFade = 1.0;
+                    }
+                `;
+
+                const stencilCfg = (ref) => ({
+                    transparent: true,
+                    depthTest: false,
+                    depthWrite: false,
+                    stencilWrite: true,
+                    stencilRef: ref,
+                    stencilFunc: THREE.GreaterStencilFunc,
+                    stencilFail: THREE.KeepStencilOp,
+                    stencilZFail: THREE.KeepStencilOp,
+                    stencilZPass: THREE.ReplaceStencilOp
+                });
+
+                const core = new THREE.ShaderMaterial(Object.assign(stencilCfg(refCore), {
+                    uniforms: {
+                        uBoneTR: this.uniforms.uBoneTR,
+                        uBoneSV: this.uniforms.uBoneSV,
+                        uTime: this.uniforms.uTime,
+                        uEnergy: this.uniforms.uEnergy,
+                        uDrive: this.uniforms.uDrive,
+                        uBlackFill: this.uniforms.uBlackFill,
+                        uOverlayAlpha: this.uniforms.uOverlayAlpha,
+                        uJawFade: this.uniforms.uJawFade,
+                        uLotusFade: this.uniforms.uLotusFade,
+                        uChinFade: this.uniforms.uChinFade,
+                        uCoreDeep: this.uniforms.uCoreDeep,
+                        uCorePlasma: this.uniforms.uCorePlasma,
+                        uCoreScan: this.uniforms.uCoreScan,
+                        uBaseAlpha: { value: baseAlpha }
+                    },
+                    vertexShader: `${skinHeader}
+                        uniform float uTime, uJawFade, uLotusFade, uChinFade;
+                        varying float vWorldY;
+                        varying float vPulse;
+                        varying float vPartAlpha;
+                        varying float vMaskOnly;
+                        void main() {
+                            ${skinTransform}
+                            vWorldY = wp.y;
+                            vPulse = 0.5 + 0.5 * sin(wp.x * 1.8 + uTime * 3.2);
+                            vMaskOnly = (b == 26) ? 1.0 : 0.0;
+                            if (b == 20) {
+                                vPartAlpha = uChinFade;
+                            } else if (b == 21) {
+                                vPartAlpha = uLotusFade;
+                            } else if (b == 26) {
+                                vPartAlpha = uJawFade;
+                            } else {
+                                vPartAlpha = 1.0;
+                            }
+                        }`,
+                    fragmentShader: `
+                        varying float vWorldY;
+                        varying float vPulse;
+                        varying float vPartAlpha;
+                        varying float vMaskOnly;
+                        uniform float uTime, uEnergy, uDrive, uBlackFill, uOverlayAlpha, uBaseAlpha;
+                        uniform vec3 uCoreDeep, uCorePlasma, uCoreScan;
+                        void main() {
+                            if (vPartAlpha < 0.005 || uOverlayAlpha <= 0.003) discard;
+                            // Bone 26 writes stencil only so it leaves head hologram/silhouette pixels untouched
+                            if (vMaskOnly > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0); return; }
+                            if (uBlackFill > 0.999) { gl_FragColor = vec4(0.0, 0.0, 0.0, vPartAlpha * uOverlayAlpha); return; }
+                            float scan = 0.5 + 0.5 * sin(vWorldY * 52.0 - uTime * 9.0);
+                            vec3 holo = uCoreDeep
+                                + uCorePlasma * ((0.42 + 0.58 * vPulse) * (0.55 + 0.45 * uEnergy))
+                                + uCoreScan * (scan * (0.28 + 0.55 * uEnergy * uDrive));
+                            gl_FragColor = vec4(mix(holo, vec3(0.0), uBlackFill), mix(uBaseAlpha, 1.0, uBlackFill) * vPartAlpha * uOverlayAlpha);
+                        }`
+                }));
+
+                const rim = new THREE.ShaderMaterial(Object.assign(stencilCfg(refRim), {
+                    uniforms: {
+                        uBoneTR: this.uniforms.uBoneTR,
+                        uBoneSV: this.uniforms.uBoneSV,
+                        uRayOrigin: this.uniforms.uRayOrigin,
+                        uRayDir: this.uniforms.uRayDir,
+                        uStrokeRadius: this.uniforms.uStrokeRadius,
+                        uHasPulses: this.uniforms.uHasPulses,
+                        uPulseCenters: this.uniforms.uPulseCenters,
+                        uPulseParams: this.uniforms.uPulseParams,
+                        uOverlayAlpha: this.uniforms.uOverlayAlpha,
+                        uRimBaseIdle: this.uniforms.uRimBaseIdle,
+                        uRimHot: this.uniforms.uRimHot,
+                        uRimPeak: this.uniforms.uRimPeak,
+                        uRimBaseAlpha: this.uniforms.uRimBaseAlpha,
+                        uEnergy: this.uniforms.uEnergy,
+                        uDrive: this.uniforms.uDrive,
+                        uJawFade: this.uniforms.uJawFade,
+                        uLotusFade: this.uniforms.uLotusFade,
+                        uChinFade: this.uniforms.uChinFade
+                    },
+                    vertexShader: `${skinHeader}
+                        uniform vec3 uRayOrigin, uRayDir;
+                        uniform float uStrokeRadius, uHasPulses, uJawFade, uLotusFade, uChinFade;
+                        uniform vec3 uPulseCenters[4];
+                        uniform vec4 uPulseParams[4];
+                        varying float vHoverMask;
+                        varying float vEdgeFade;
+                        void main() {
+                            ${skinTransform}
+                            ${rayAndPulseProximity}
+                            ${edgeFadeExpr}
+                        }`,
+                    fragmentShader: `
+                        varying float vHoverMask;
+                        varying float vEdgeFade;
+                        uniform float uOverlayAlpha, uRimBaseAlpha, uEnergy, uDrive;
+                        uniform vec3 uRimBaseIdle, uRimHot, uRimPeak;
+                        void main() {
+                            if (vEdgeFade < 0.005 || uOverlayAlpha <= 0.003) discard;
+                            float g = clamp(vHoverMask * (0.85 + 0.25 * uDrive) + uEnergy * 0.32, 0.0, 1.0);
+                            vec3 col = mix(uRimBaseIdle, uRimHot, smoothstep(0.0, 0.65, g));
+                            col = mix(col, uRimPeak, smoothstep(0.58, 1.0, vHoverMask * uDrive));
+                            float a = mix(uRimBaseAlpha, 1.0, clamp(vHoverMask * 0.92 + uEnergy * 0.35, 0.0, 1.0)) * vEdgeFade * uOverlayAlpha;
+                            gl_FragColor = vec4(col, a);
+                        }`
+                }));
+
+                const halo = new THREE.ShaderMaterial(Object.assign(stencilCfg(refHalo), {
+                    uniforms: {
+                        uBoneTR: this.uniforms.uBoneTR,
+                        uBoneSV: this.uniforms.uBoneSV,
+                        uRayOrigin: this.uniforms.uRayOrigin,
+                        uRayDir: this.uniforms.uRayDir,
+                        uStrokeRadius: this.uniforms.uStrokeRadius,
+                        uHasPulses: this.uniforms.uHasPulses,
+                        uPulseCenters: this.uniforms.uPulseCenters,
+                        uPulseParams: this.uniforms.uPulseParams,
+                        uOverlayAlpha: this.uniforms.uOverlayAlpha,
+                        uHaloBase: this.uniforms.uHaloBase,
+                        uHaloHot: this.uniforms.uHaloHot,
+                        uHaloBaseAlpha: this.uniforms.uHaloBaseAlpha,
+                        uEnergy: this.uniforms.uEnergy,
+                        uDrive: this.uniforms.uDrive,
+                        uJawFade: this.uniforms.uJawFade,
+                        uLotusFade: this.uniforms.uLotusFade,
+                        uChinFade: this.uniforms.uChinFade
+                    },
+                    vertexShader: `${skinHeader}
+                        uniform vec3 uRayOrigin, uRayDir;
+                        uniform float uStrokeRadius, uHasPulses, uJawFade, uLotusFade, uChinFade;
+                        uniform vec3 uPulseCenters[4];
+                        uniform vec4 uPulseParams[4];
+                        varying float vHoverMask;
+                        varying float vEdgeFade;
+                        void main() {
+                            ${skinTransform}
+                            ${rayAndPulseProximity}
+                            ${edgeFadeExpr}
+                        }`,
+                    fragmentShader: `
+                        varying float vHoverMask;
+                        varying float vEdgeFade;
+                        uniform float uOverlayAlpha, uHaloBaseAlpha, uEnergy, uDrive;
+                        uniform vec3 uHaloBase, uHaloHot;
+                        void main() {
+                            if (vEdgeFade < 0.005 || uOverlayAlpha <= 0.003) discard;
+                            vec3 col = mix(uHaloBase, uHaloHot, vHoverMask);
+                            float a = (uHaloBaseAlpha + 0.44 * vHoverMask + 0.18 * uEnergy) * clamp(uDrive, 0.3, 1.8) * vEdgeFade * uOverlayAlpha;
+                            gl_FragColor = vec4(col, clamp(a, 0.0, 0.72));
+                        }`
+                }));
+
+                this._disposables.push(core, rim, halo);
+                return { core, rim, halo };
+            }
+
+            _makeLimbPts(L, r0, r1, rightProfile, leftProfile) {
+                const pts = [];
+                const capSteps = 6;
+                for (let i = 0; i <= capSteps; i++) {
+                    const a = Math.PI + (i / capSteps) * Math.PI;
+                    pts.push([Math.cos(a) * r0, Math.sin(a) * (r0 * 0.55)]);
+                }
+                for (let i = 0; i < rightProfile.length; i++) {
+                    pts.push([rightProfile[i][0], L * rightProfile[i][1]]);
+                }
+                for (let i = 0; i <= capSteps; i++) {
+                    const a = (i / capSteps) * Math.PI;
+                    pts.push([Math.cos(a) * r1, L + Math.sin(a) * (r1 * 0.55)]);
+                }
+                for (let i = leftProfile.length - 1; i >= 0; i--) {
+                    pts.push([-leftProfile[i][0], L * leftProfile[i][1]]);
+                }
+                return pts;
+            }
+
+            _makeCirclePts(r, segs = 16) {
+                const pts = [];
+                for (let i = 0; i < segs; i++) {
+                    const a = (i / segs) * Math.PI * 2;
+                    pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+                }
+                return pts;
+            }
+
+            _makePullupRackPts() {
+                const postX = 2.18;
+                const barY = this._barY();
+                const groundY = -2.64;
+                const r = 0.062;
+                const bendR = 0.24;
+                const cxL = -postX + bendR;
+                const cxR =  postX - bendR;
+                const cy = barY - bendR;
+                const rOut = bendR + r;
+                const rIn  = bendR - r;
+                const postSegs = 8;
+                const barSegs  = 8;
+                const arcSegs  = 6;
+                const capSegs  = 5;
+                const pts = [];
+
+                for (let i = 0; i <= postSegs; i++) {
+                    pts.push([-postX - r, THREE.MathUtils.lerp(groundY, cy, i / postSegs), 0]);
+                }
+                for (let s = 1; s <= arcSegs; s++) {
+                    const a = Math.PI - (s / arcSegs) * (Math.PI * 0.5);
+                    pts.push([cxL + Math.cos(a) * rOut, cy + Math.sin(a) * rOut, 0]);
+                }
+                for (let i = 1; i <= barSegs; i++) {
+                    pts.push([THREE.MathUtils.lerp(cxL, cxR, i / barSegs), barY + r, 0]);
+                }
+                for (let s = 1; s <= arcSegs; s++) {
+                    const a = Math.PI * 0.5 - (s / arcSegs) * (Math.PI * 0.5);
+                    pts.push([cxR + Math.cos(a) * rOut, cy + Math.sin(a) * rOut, 0]);
+                }
+                for (let i = 1; i <= postSegs; i++) {
+                    pts.push([postX + r, THREE.MathUtils.lerp(cy, groundY, i / postSegs), 0]);
+                }
+                for (let s = 1; s <= capSegs; s++) {
+                    const a = -(s / capSegs) * Math.PI;
+                    pts.push([postX + Math.cos(a) * r, groundY + Math.sin(a) * (r * 0.72), 0]);
+                }
+                for (let i = 1; i <= postSegs; i++) {
+                    pts.push([postX - r, THREE.MathUtils.lerp(groundY, cy, i / postSegs), 0]);
+                }
+                for (let s = 1; s <= arcSegs; s++) {
+                    const a = (s / arcSegs) * (Math.PI * 0.5);
+                    pts.push([cxR + Math.cos(a) * rIn, cy + Math.sin(a) * rIn, 0]);
+                }
+                for (let i = 1; i <= barSegs; i++) {
+                    pts.push([THREE.MathUtils.lerp(cxR, cxL, i / barSegs), barY - r, 0]);
+                }
+                for (let s = 1; s <= arcSegs; s++) {
+                    const a = Math.PI * 0.5 + (s / arcSegs) * (Math.PI * 0.5);
+                    pts.push([cxL + Math.cos(a) * rIn, cy + Math.sin(a) * rIn, 0]);
+                }
+                for (let i = 1; i <= postSegs; i++) {
+                    pts.push([-postX + r, THREE.MathUtils.lerp(cy, groundY, i / postSegs), 0]);
+                }
+                for (let s = 1; s < capSegs; s++) {
+                    const a = -(s / capSegs) * Math.PI;
+                    pts.push([-postX + Math.cos(a) * r, groundY + Math.sin(a) * (r * 0.72), 0]);
+                }
+                return pts;
+            }
+
+            _pushMudraHand(bucket, bone, mirrorSign = 1, rimW = 0.015, haloW = 0.030) {
+                const rawOuter = [
+                    [-0.02, -0.052], [ 0.08, -0.072], [ 0.20, -0.060], [ 0.30, -0.008],
+                    [ 0.38,  0.070], [ 0.42,  0.152, 1], [ 0.38,  0.174],
+                    [ 0.36,  0.224, 1], [ 0.31,  0.226],
+                    [ 0.28,  0.260, 1], [ 0.23,  0.238],
+                    [ 0.19,  0.258, 1], [ 0.11,  0.246], [ 0.04,  0.178],
+                    [ 0.01,  0.092], [-0.02,  0.052]
+                ];
+                const outer = mirrorSign < 0
+                    ? rawOuter.map(p => [-p[0], p[1], p[2] || 0]).reverse()
+                    : rawOuter;
+                const sm = this._smoothPoly(outer, 1);
+
+                const hcx = 0.174 * mirrorSign, hcy = 0.114;
+                const hrx = 0.058, hry = 0.062;
+
+                const makeGeoWithHole = (poly, rx, ry) => {
+                    const s = new THREE.Shape();
+                    s.moveTo(poly[0][0], poly[0][1]);
+                    for (let i = 1; i < poly.length; i++) s.lineTo(poly[i][0], poly[i][1]);
+                    s.closePath();
+                    if (rx > 0.010 && ry > 0.010) {
+                        const hole = new THREE.Path();
+                        const segs = 20;
+                        for (let i = 0; i <= segs; i++) {
+                            const a = -(i / segs) * Math.PI * 2;
+                            const hx = hcx + Math.cos(a) * rx;
+                            const hy = hcy + Math.sin(a) * ry;
+                            if (i === 0) hole.moveTo(hx, hy); else hole.lineTo(hx, hy);
+                        }
+                        s.holes.push(hole);
+                    }
+                    return new THREE.ShapeGeometry(s);
+                };
+
+                bucket.core.push({ geo: makeGeoWithHole(sm, hrx, hry), bone });
+                bucket.rim.push({  geo: makeGeoWithHole(this._offsetPoly(sm, rimW),  hrx - rimW,  hry - rimW),  bone });
+                bucket.halo.push({ geo: makeGeoWithHole(this._offsetPoly(sm, haloW), hrx - haloW, hry - haloW), bone });
+            }
+
+            _buildMergedFloorMatMesh(matPts, borderOffset = 0.028, renderOrder = 50) {
+                const borderPts = this._offsetPoly(matPts, borderOffset);
+                const borderGeo = this._shapeGeo(borderPts);
+                const padGeo = this._shapeGeo(matPts);
+
+                const pos = [];
+                const col = [];
+                const idx = [];
+                let vOffset = 0;
+
+                const appendColoredGeo = (geo, r, g, b) => {
+                    const pArr = geo.attributes.position.array;
+                    const vCount = pArr.length / 3;
+                    for (let i = 0; i < pArr.length; i++) pos.push(pArr[i]);
+                    for (let v = 0; v < vCount; v++) col.push(r, g, b);
+                    if (geo.index) {
+                        const iArr = geo.index.array;
+                        for (let i = 0; i < iArr.length; i++) idx.push(iArr[i] + vOffset);
+                    } else {
+                        for (let v = 0; v < vCount; v++) idx.push(v + vOffset);
+                    }
+                    vOffset += vCount;
+                    geo.dispose();
+                };
+
+                appendColoredGeo(borderGeo, 0x3f / 255, 0x43 / 255, 0x4a / 255);
+                appendColoredGeo(padGeo,    0x56 / 255, 0x5a / 255, 0x62 / 255);
+
+                const mergedGeo = new THREE.BufferGeometry();
+                mergedGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+                mergedGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+                mergedGeo.setIndex(idx);
+
+                this.basePlateMat = new THREE.MeshBasicMaterial({
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.85 * this.visibilityAlpha,
+                    depthTest: false,
+                    depthWrite: false
+                });
+                this._disposables.push(mergedGeo, this.basePlateMat);
+
+                const mesh = new THREE.Mesh(mergedGeo, this.basePlateMat);
+                mesh.renderOrder = renderOrder;
+                mesh.matrixAutoUpdate = false;
+                return mesh;
+            }
+
+            _buildBatchedMeshes() {
+                const pushPoly = (bucket, rawPts, bone, sub = 1, rimW = 0.022, haloW = 0.046) => {
+                    const sm = sub > 0 ? this._smoothPoly(rawPts, sub) : rawPts.map(p => [p[0], p[1]]);
+                    bucket.core.push({ geo: this._shapeGeo(sm), bone });
+                    bucket.rim.push({ geo: this._shapeGeo(this._offsetPoly(sm, rimW)), bone });
+                    bucket.halo.push({ geo: this._shapeGeo(this._offsetPoly(sm, haloW)), bone });
+                };
+
+                const spawnTier = (bucket, mats, baseOrder) => {
+                    const specs = [
+                        [bucket.core, mats.core, baseOrder, false],
+                        [bucket.rim,  mats.rim,  baseOrder + 1, false],
+                        [bucket.halo, mats.halo, baseOrder + 2, true]
+                    ];
+                    return specs.map(([list, mat, order, isHalo]) => {
+                        const mesh = new THREE.Mesh(this._mergeSkinned(list), mat);
+                        mesh.renderOrder = order;
+                        mesh.frustumCulled = false;
+                        mesh.matrixAutoUpdate = false;
+                        if (isHalo) mesh.userData.isHaloPass = true;
+                        this.rootGroup.add(mesh);
+                        return mesh;
+                    });
+                };
+
+                // GROUND BASE PLATE (RenderOrder 50 — matches Planche & Front Lever floor mats under snowbank 51)
+                const basePlatePts = this._smoothPoly([
+                    [-2.36, -2.38], [ 2.36, -2.38],
+                    [ 2.52, -2.48], [ 2.60, -2.72], [ 2.52, -2.90],
+                    [-2.52, -2.90], [-2.60, -2.72], [-2.52, -2.48]
+                ], 2);
+                this.basePlateMesh = this._buildMergedFloorMatMesh(basePlatePts, 0.028, 50);
+                this.rootGroup.add(this.basePlateMesh);
+
+                // TIER 1: FREESTANDING PULL-UP RACK (RenderOrder 53..55 behind OR 73..75 in front)
+                const barB = { core: [], rim: [], halo: [] };
+                pushPoly(barB, this._makePullupRackPts(), 0, 0, 0.022, 0.046);
+                this.barTierMeshes = spawnTier(barB, this._makeTierMaterials(6, 5, 4, 0.90), 53);
+
+                // TIER 2: ATHLETE SILHOUETTE (RenderOrder 70..72, Stencil 10..8)
+                const bodyB = { core: [], rim: [], halo: [] };
+
+                const lUpPts = this._makeLimbPts(this.UP_ARM_LEN, 0.168, 0.110,
+                    [[0.188, 0.14], [0.170, 0.38], [0.162, 0.64], [0.124, 0.88]],
+                    [[0.156, 0.18], [0.168, 0.44], [0.140, 0.72], [0.114, 0.88]]
+                );
+                const rUpPts = lUpPts.map(p => [-p[0], p[1]]).reverse();
+                pushPoly(bodyB, lUpPts, 1, 1, 0.021, 0.044);
+                pushPoly(bodyB, rUpPts, 5, 1, 0.021, 0.044);
+
+                const lLoPts = this._makeLimbPts(this.LO_ARM_LEN, 0.108, 0.058,
+                    [[0.136, 0.18], [0.120, 0.46], [0.084, 0.74], [0.062, 0.92]],
+                    [[0.124, 0.22], [0.108, 0.48], [0.076, 0.76], [0.058, 0.92]]
+                );
+                const rLoPts = lLoPts.map(p => [-p[0], p[1]]).reverse();
+                pushPoly(bodyB, lLoPts, 2, 1, 0.020, 0.042);
+                pushPoly(bodyB, rLoPts, 6, 1, 0.020, 0.042);
+
+                const capPts = this._makeCirclePts(0.162, 16);
+                pushPoly(bodyB, capPts, 4, 0, 0.021, 0.044);
+                pushPoly(bodyB, capPts, 8, 0, 0.021, 0.044);
+
+                const rHandPts = [
+                    [-0.048, -0.02], [-0.068,  0.07],
+                    [-0.145,  0.14, 1], [-0.148,  0.185, 1], [-0.082,  0.175],
+                    [-0.078,  0.345, 1], [-0.044,  0.370, 1], [-0.022,  0.295],
+                    [-0.008,  0.405, 1], [ 0.028,  0.400, 1], [ 0.040,  0.305],
+                    [ 0.064,  0.345, 1], [ 0.090,  0.315, 1], [ 0.078,  0.180],
+                    [ 0.068,  0.07], [ 0.048, -0.02]
+                ];
+                const lHandPts = rHandPts.map(p => [-p[0], p[1], p[2] || 0]).reverse();
+                pushPoly(bodyB, lHandPts, 3, 1, 0.014, 0.030);
+                pushPoly(bodyB, rHandPts, 7, 1, 0.014, 0.030);
+
+                this._pushMudraHand(bodyB,  9, -1, 0.014, 0.028);
+                this._pushMudraHand(bodyB, 10,  1, 0.014, 0.028);
+
+                // Bone 11: Heroic Symmetrical Frontal V-Taper Athletic Torso (Neck Hold)
+                pushPoly(bodyB, [
+                    [-0.49, -0.02], [-0.40,  0.14], [-0.21,  0.22], [-0.15,  0.28],
+                    [ 0.15,  0.28], [ 0.21,  0.22], [ 0.40,  0.14], [ 0.49, -0.02],
+                    [ 0.48, -0.24], [ 0.42, -0.54], [ 0.34, -0.84], [ 0.32, -1.04],
+                    [ 0.35, -1.24], [-0.35, -1.24], [-0.32, -1.04], [-0.34, -0.84],
+                    [-0.42, -0.54], [-0.48, -0.24]
+                ], 11, 2, 0.022, 0.046);
+
+                // Bone 12: Heroic Frontal Head tilted skyward
+                pushPoly(bodyB, [
+                    [-0.165, -0.24], [-0.152,  0.04], [-0.165,  0.15],
+                    [-0.225,  0.19], [-0.262,  0.22], [-0.262,  0.32], [-0.232,  0.35],
+                    [-0.228,  0.45], [-0.175,  0.54], [-0.085,  0.585], [ 0.000,  0.605],
+                    [ 0.085,  0.585], [ 0.175,  0.54], [ 0.228,  0.45],
+                    [ 0.232,  0.35], [ 0.262,  0.32], [ 0.262,  0.22], [ 0.225,  0.19],
+                    [ 0.165,  0.15], [ 0.152,  0.04], [ 0.165, -0.24]
+                ], 12, 1, 0.021, 0.044);
+
+                // Bone 13: Symmetrical Disciplined Shaolin Monk Torso
+                pushPoly(bodyB, [
+                    [-0.46,  0.00], [-0.36,  0.14], [-0.16,  0.24], [ 0.16,  0.24],
+                    [ 0.36,  0.14], [ 0.46,  0.00], [ 0.45, -0.24], [ 0.38, -0.58],
+                    [ 0.31, -0.92], [ 0.34, -1.22], [-0.34, -1.22], [-0.31, -0.92],
+                    [-0.38, -0.58], [-0.45, -0.24]
+                ], 13, 2, 0.022, 0.046);
+
+                // Bone 14: Symmetrical Bald Shaolin Monk Head
+                pushPoly(bodyB, [
+                    [-0.15, -0.28], [-0.14,  0.02], [-0.21,  0.14], [-0.25,  0.26],
+                    [-0.29,  0.28], [-0.29,  0.39], [-0.25,  0.42], [-0.24,  0.54],
+                    [-0.15,  0.65], [ 0.00,  0.69], [ 0.15,  0.65], [ 0.24,  0.54],
+                    [ 0.25,  0.42], [ 0.29,  0.39], [ 0.29,  0.28], [ 0.25,  0.26],
+                    [ 0.21,  0.14], [ 0.14,  0.02], [ 0.15, -0.28]
+                ], 14, 1, 0.021, 0.044);
+
+                // Bone 15: Smooth hip/pelvis connector
+                pushPoly(bodyB, [
+                    [-0.32,  0.16], [ 0.32,  0.16], [ 0.37, -0.08], [ 0.32, -0.34],
+                    [ 0.16, -0.44], [-0.16, -0.44], [-0.32, -0.34], [-0.37, -0.08]
+                ], 15, 2, 0.022, 0.046);
+
+                // Bones 16 & 18: Articulated Thighs
+                const thighPts = this._makeLimbPts(this.THIGH_LEN, 0.190, 0.145,
+                    [[0.198, 0.16], [0.188, 0.44], [0.168, 0.72], [0.148, 0.90]],
+                    [[0.194, 0.18], [0.184, 0.46], [0.164, 0.74], [0.146, 0.90]]
+                );
+                pushPoly(bodyB, thighPts, 16, 1, 0.022, 0.046);
+                pushPoly(bodyB, thighPts, 18, 1, 0.022, 0.046);
+
+                // Bones 17 & 19: Articulated Shins
+                const shinPts = this._makeLimbPts(this.SHIN_LEN, 0.146, 0.072,
+                    [[0.152, 0.16], [0.140, 0.42], [0.106, 0.68], [0.090, 0.84], [0.098, 0.94]],
+                    [[0.150, 0.16], [0.136, 0.42], [0.104, 0.68], [0.088, 0.84], [0.094, 0.94]]
+                );
+                pushPoly(bodyB, shinPts, 17, 1, 0.021, 0.044);
+                pushPoly(bodyB, shinPts, 19, 1, 0.021, 0.044);
+
+                // Bones 24 & 25: Symmetrical Frontal Pointed Feet for Neck Hold
+                const rFootPts = [
+                    [-0.064, -0.05], [-0.072,  0.06], [-0.084,  0.18],
+                    [-0.062,  0.30], [-0.022,  0.37, 1], [ 0.018,  0.35],
+                    [ 0.068,  0.24], [ 0.082,  0.11], [ 0.064, -0.05]
+                ];
+                const lFootPts = rFootPts.map(p => [-p[0], p[1], p[2] || 0]).reverse();
+                pushPoly(bodyB, lFootPts, 24, 1, 0.019, 0.040);
+                pushPoly(bodyB, rFootPts, 25, 1, 0.019, 0.040);
+
+                this.athleteTierMeshes = spawnTier(bodyB, this._makeTierMaterials(10, 9, 8, 0.88), 70);
+
+                // TIER 3: FG CHIN HOOK (20), LOTUS CROSS (21), BAR GRIPS (22, 23), UPTURNED JAW (26)
+                //         Stencil 18..16, RenderOrder 76..78
+                const fgB = { core: [], rim: [], halo: [] };
+
+                pushPoly(fgB, [
+                    [-0.15,  0.13], [-0.14,  0.02], [-0.07, -0.042], [ 0.07, -0.042],
+                    [ 0.14,  0.02], [ 0.15,  0.13]
+                ], 20, 1, 0.019, 0.038);
+
+                pushPoly(fgB, [
+                    [-0.56, -0.22], [-0.28, -0.24], [ 0.04, -0.32], [ 0.28, -0.35],
+                    [ 0.42, -0.42], [ 0.36, -0.53], [ 0.10, -0.56], [-0.24, -0.52], [-0.56, -0.44]
+                ], 21, 1, 0.014, 0.028);
+
+                const gripPts = [
+                    [-0.122,  0.042], [-0.112,  0.098], [-0.074,  0.132], [ 0.000,  0.140],
+                    [ 0.074,  0.132], [ 0.112,  0.098], [ 0.122,  0.042],
+                    [ 0.140, -0.004], [ 0.132, -0.050],
+                    [ 0.096, -0.078], [ 0.064, -0.062],
+                    [ 0.030, -0.082], [-0.002, -0.066],
+                    [-0.036, -0.080], [-0.068, -0.062],
+                    [-0.098, -0.072], [-0.132, -0.046], [-0.140, -0.004]
+                ];
+                pushPoly(fgB, gripPts, 22, 1, 0.016, 0.032);
+                pushPoly(fgB, gripPts.map(p => [-p[0], p[1]]).reverse(), 23, 1, 0.016, 0.032);
+
+                pushPoly(fgB, [
+                    [-0.20,  0.34], [-0.17,  0.23], [-0.09,  0.175], [ 0.00,  0.162],
+                    [ 0.09,  0.175], [ 0.17,  0.23], [ 0.20,  0.34]
+                ], 26, 1, 0.014, 0.028);
+
+                this.fgTierMeshes = spawnTier(fgB, this._makeTierMaterials(18, 17, 16, 0.96), 76);
+
+                // SUBTLE THEME-TINTED AMBIENT AURA (Hidden in Silhouette / Low Quality)
+                const c = document.createElement('canvas');
+                c.width = c.height = 64;
+                const ctx = c.getContext('2d');
+                const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 32);
+                g.addColorStop(0.0, 'rgba(255,255,255,0.46)');
+                g.addColorStop(0.45,'rgba(255,255,255,0.15)');
+                g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, 64, 64);
+                const auraTex = new THREE.CanvasTexture(c);
+                const auraGeo = new THREE.PlaneGeometry(5.0, 4.8);
+                this.auraMat = new THREE.MeshBasicMaterial({
+                    map: auraTex,
+                    color: 0x4db8ff,
+                    transparent: true,
+                    opacity: 0.14,
+                    blending: THREE.AdditiveBlending,
+                    depthTest: false,
+                    depthWrite: false
+                });
+                this._disposables.push(auraTex, auraGeo, this.auraMat);
+                this.auraMesh = new THREE.Mesh(auraGeo, this.auraMat);
+                this.auraMesh.renderOrder = 52;
+                this.rootGroup.add(this.auraMesh);
+            }
+
+            _setBarLayer(inFront) {
+                if (this._barInFront === inFront) return;
+                this._barInFront = inFront;
+                const baseRef = inFront ? 14 : 6;
+                const baseOrd = inFront ? 73 : 53;
+                for (let i = 0; i < 3; i++) {
+                    this.barTierMeshes[i].material.stencilRef = baseRef - i;
+                    this.barTierMeshes[i].renderOrder = baseOrd + i;
+                }
+            }
+
+            _setBone(i, x, y, rot = 0, sx = 1, sy = 1, vis = 1) {
+                this.boneTR[i].set(x, y, Math.cos(rot), Math.sin(rot));
+                this.boneSV[i].set(sx, sy, vis, 0);
+            }
+
+            _orientBone(i, x1, y1, x2, y2, baseLen, sx = 1.0) {
+                const dx = x2 - x1, dy = y2 - y1;
+                const len = Math.max(0.001, Math.hypot(dx, dy));
+                this._setBone(i, x1, y1, Math.atan2(dy, dx) - Math.PI * 0.5, sx, len / baseLen, 1);
+            }
+
+            _solve2BoneIK(sx, sy, tx, ty, l1, l2, bendSign) {
+                const dx = tx - sx, dy = ty - sy;
+                const raw = Math.hypot(dx, dy) || 1e-5;
+                const maxR = l1 + l2 - 0.015;
+                const minR = Math.abs(l1 - l2) + 0.015;
+                const d = THREE.MathUtils.clamp(raw, minR, maxR);
+                const ux = dx / raw, uy = dy / raw;
+                const a = (l1 * l1 - l2 * l2 + d * d) / (2.0 * d);
+                const h = Math.sqrt(Math.max(0.0, l1 * l1 - a * a));
+                const ex = sx + a * ux - h * uy * bendSign;
+                const ey = sy + a * uy + h * ux * bendSign;
+                return [ex, ey, sx + ux * d, sy + uy * d];
+            }
+
+            _applyKinematics(energy, elapsed) {
+                const s = this.state;
+                const mMod = ((s.transitionMix % 2.0) + 2.0) % 2.0;
+                const rawSeg = Math.floor(mMod) % 2;
+                const frac = mMod - Math.floor(mMod);
+                const isTrans = frac > 0.001 && frac < 0.999;
+                const seg = isTrans ? rawSeg : (Math.round(mMod) % 2);
+                const u = isTrans ? frac : 0.0;
+
+                const ss = (a, b, x) => {
+                    const t = THREE.MathUtils.clamp((x - a) / (b - a), 0.0, 1.0);
+                    return t * t * (3.0 - 2.0 * t);
+                };
+                const lerpAng = (a, b, t) => {
+                    let d = (b - a) % (Math.PI * 2);
+                    if (d >  Math.PI) d -= Math.PI * 2;
+                    if (d < -Math.PI) d += Math.PI * 2;
+                    return a + d * t;
+                };
+
+                const wChin = isTrans ? (seg === 0 ? ss(0.36, 0.64, u) : 1.0 - ss(0.36, 0.64, u)) : (seg === 1 ? 1.0 : 0.0);
+                const wLotus = isTrans ? (seg === 0 ? ss(0.42, 0.84, u) : 1.0 - ss(0.14, 0.56, u)) : (seg === 1 ? 1.0 : 0.0);
+
+                const breath = Math.sin(elapsed * 1.65) * 0.015;
+                const idleSway = Math.sin(elapsed * 0.88) * 0.012 * (1.0 - wChin * 0.55);
+
+                let grabP = 0.0;
+                let duckDown = 0.0;
+                let duckY = 0.0;
+                let barFlexY = 0.0;
+                let settleSwing = 0.0;
+                let transStrain = 0.0;
+                let chinClearLift = 0.0;
+
+                if (isTrans) {
+                    if (seg === 0) {
+                        grabP = ss(0.00, 0.22, u) * (1.0 - ss(0.80, 1.00, u));
+                        duckDown = ss(0.18, 0.42, u) * (1.0 - ss(0.46, 0.68, u));
+                        chinClearLift = ss(0.56, 0.68, u) * (1.0 - ss(0.70, 0.83, u));
+                    } else {
+                        grabP = ss(0.00, 0.22, u) * (1.0 - ss(0.80, 1.00, u));
+                        duckDown = ss(0.21, 0.43, u) * (1.0 - ss(0.46, 0.69, u));
+                        chinClearLift = ss(0.10, 0.21, u) * (1.0 - ss(0.22, 0.34, u));
+                    }
+                    duckY = -0.96 * duckDown + 0.095 * chinClearLift;
+                    const chinCatchFlex = seg === 0 ? -0.012 * Math.sin(ss(0.75, 0.88, u) * Math.PI) : 0.0;
+                    barFlexY = -0.014 * grabP * (1.0 - duckDown * 0.4) + chinCatchFlex;
+                    settleSwing = Math.sin(u * Math.PI * 2.0) * 0.032;
+                    transStrain = Math.sin(ss(0.18, 0.82, u) * Math.PI);
+                }
+
+                const trem = 0.007 * transStrain;
+                const tremX = Math.sin(elapsed * 46.0) * trem;
+                const tremY = Math.cos(elapsed * 52.0) * trem * 0.65;
+
+                // Freestanding pull-up rack stays bolted solidly to the ground base plate
+                this._setBone(0, 0, 0, 0, 1.0, 1.0, 1);
+
+                const useMonkBody = isTrans ? (seg === 0 ? u >= 0.44 : u < 0.44) : (seg === 1);
+                this._setBarLayer(useMonkBody);
+
+                for (let i = 9; i < this.BONE_COUNT; i++) this.boneSV[i].z = 0;
+
+                const anchorX = tremX;
+                const anchorY = this._barY() + barFlexY + duckY + breath + tremY;
+
+                const neckArchP = isTrans ? (seg === 0 ? 1.0 - ss(0.06, 0.30, u) : ss(0.66, 0.96, u)) : (seg === 0 ? 1.0 : 0.0);
+                const torsoRot = idleSway + settleSwing;
+                const torsoX = anchorX;
+                const torsoY = anchorY - THREE.MathUtils.lerp(0.22, 0.26, wChin);
+
+                const tc = Math.cos(torsoRot), ts = Math.sin(torsoRot);
+                const toTorsoWorld = (lx, ly) => [torsoX + lx * tc - ly * ts, torsoY + lx * ts + ly * tc];
+
+                let fgActive = false;
+                let jawFade = 0.0;
+                let chinFade = 0.0;
+                const [hipX, hipY] = toTorsoWorld(0.0, -1.14);
+
+                if (!useMonkBody) {
+                    this._setBone(11, torsoX, torsoY, torsoRot, 1.0, 1.0, 1);
+
+                    let headTiltBack = 1.0;
+                    if (isTrans) {
+                        headTiltBack = seg === 0
+                            ? 1.0 - ss(0.14, 0.34, u)
+                            : ss(0.68, 0.83, u);
+                    }
+
+                    if (headTiltBack < 0.50) {
+                        const tiltStart = headTiltBack * 2.0;
+                        this._setBone(14, anchorX, anchorY + 0.02, torsoRot * 0.4, 1.0, THREE.MathUtils.lerp(1.0, 0.88, tiltStart), 1);
+                    } else {
+                        const tiltFinish = (headTiltBack - 0.50) * 2.0;
+                        this._setBone(12, anchorX, anchorY + 0.02, torsoRot * 0.4, 1.0, THREE.MathUtils.lerp(1.03, 1.0, tiltFinish), 1);
+                    }
+
+                    jawFade = ss(0.45, 0.96, headTiltBack);
+                    if (jawFade > 0.01) {
+                        fgActive = true;
+                        this._setBone(26, anchorX, anchorY + 0.02 - (1.0 - jawFade) * 0.06, torsoRot * 0.4, 1.0, 1.0, 1);
+                    }
+                } else {
+                    this._setBone(13, torsoX, torsoY, torsoRot, 1.0, 1.0, 1);
+
+                    let chinTiltUp = 0.0;
+                    let chinHookFade = 1.0;
+                    if (isTrans) {
+                        if (seg === 0) {
+                            chinTiltUp = ss(0.54, 0.67, u) * (1.0 - ss(0.68, 0.82, u));
+                            chinHookFade = ss(0.75, 0.79, u);
+                        } else {
+                            chinTiltUp = ss(0.08, 0.21, u) * (1.0 - ss(0.22, 0.34, u));
+                            chinHookFade = 1.0 - ss(0.11, 0.15, u);
+                        }
+                    }
+
+                    const headX = anchorX;
+                    const headY = anchorY + 0.025 + 0.055 * chinTiltUp;
+                    const chinSettle = (isTrans && seg === 0) ? Math.sin(ss(0.75, 0.85, u) * Math.PI) * 0.035 : 0.0;
+
+                    if (chinTiltUp < 0.50) {
+                        const tUp = chinTiltUp * 2.0;
+                        this._setBone(14, headX, headY, torsoRot * 0.4, 1.0, THREE.MathUtils.lerp(1.0 + chinSettle, 0.89, tUp), 1);
+                    } else {
+                        const tPeak = (chinTiltUp - 0.50) * 2.0;
+                        this._setBone(12, headX, headY, torsoRot * 0.4, 1.0, THREE.MathUtils.lerp(1.03, 1.0, tPeak), 1);
+                    }
+
+                    jawFade = ss(0.45, 0.96, chinTiltUp) * 0.85;
+                    if (jawFade > 0.01) {
+                        fgActive = true;
+                        this._setBone(26, headX, headY - (1.0 - jawFade) * 0.05, torsoRot * 0.4, 1.0, 1.0, 1);
+                    }
+
+                    chinFade = chinHookFade;
+                    if (chinFade > 0.01) {
+                        fgActive = true;
+                        this._setBone(20, headX, headY, torsoRot * 0.4, 1.0, 1.0, 1);
+                    }
+                }
+                this.uniforms.uJawFade.value = jawFade;
+                this.uniforms.uChinFade.value = chinFade;
+
+                // Articulated Legs
+                const pelvisSX = THREE.MathUtils.lerp(1.02, 1.16, wLotus);
+                const pelvisSY = THREE.MathUtils.lerp(0.96, 1.18, wLotus);
+                this._setBone(15, hipX, hipY, torsoRot, pelvisSX, pelvisSY, 1);
+
+                const hipHalf = THREE.MathUtils.lerp(0.175, 0.20, wLotus);
+                const [lHipX, lHipY] = toTorsoWorld(-hipHalf, -1.14);
+                const [rHipX, rHipY] = toTorsoWorld( hipHalf, -1.14);
+
+                const duckKnee = isTrans ? Math.sin(ss(0.22, 0.62, u) * Math.PI) * (1.0 - wLotus) * 0.14 : 0.0;
+                const baseLegA = -Math.PI * 0.5 + torsoRot + settleSwing * 0.65;
+
+                const neckInward = 0.048 * neckArchP;
+                const duckClear = duckDown * (1.0 - wLotus);
+                const lThighA = lerpAng(baseLegA + neckInward - duckKnee * 0.4, -2.94 + torsoRot, wLotus);
+                const rThighA = lerpAng(baseLegA - neckInward + duckKnee * 0.4, -0.20 + torsoRot, wLotus);
+
+                const hangThighLen = THREE.MathUtils.lerp(this.THIGH_LEN, this.THIGH_LEN * 0.90, neckArchP) * (1.0 - 0.14 * duckClear);
+                const thighLen = THREE.MathUtils.lerp(hangThighLen, 0.90, wLotus);
+                const thighSX = THREE.MathUtils.lerp(0.98, 1.16, wLotus);
+
+                const lKneeX = lHipX + Math.cos(lThighA) * thighLen;
+                const lKneeY = lHipY + Math.sin(lThighA) * thighLen;
+                const rKneeX = rHipX + Math.cos(rThighA) * thighLen;
+                const rKneeY = rHipY + Math.sin(rThighA) * thighLen;
+
+                this._orientBone(16, lHipX, lHipY, lKneeX, lKneeY, this.THIGH_LEN, thighSX);
+                this._orientBone(18, rHipX, rHipY, rKneeX, rKneeY, this.THIGH_LEN, thighSX);
+
+                const lShinA = lerpAng(baseLegA + neckInward * 0.75 + duckKnee * 0.35, -0.26 + torsoRot, wLotus);
+                const rShinA = lerpAng(baseLegA - neckInward * 0.75 - duckKnee * 0.35, -2.88 + torsoRot, wLotus);
+
+                const hangShinLen = THREE.MathUtils.lerp(this.SHIN_LEN * 0.92, this.SHIN_LEN * 0.83, neckArchP) * (1.0 - 0.24 * duckClear);
+                const shinLen = THREE.MathUtils.lerp(hangShinLen, 1.08, wLotus);
+                const shinSX = THREE.MathUtils.lerp(0.98, 1.12, wLotus);
+
+                const lAnkX = lKneeX + Math.cos(lShinA) * shinLen;
+                const lAnkY = lKneeY + Math.sin(lShinA) * shinLen;
+                const rAnkX = rKneeX + Math.cos(rShinA) * shinLen;
+                const rAnkY = rKneeY + Math.sin(rShinA) * shinLen;
+
+                this._orientBone(17, lKneeX, lKneeY, lAnkX, lAnkY, this.SHIN_LEN, shinSX);
+                this._orientBone(19, rKneeX, rKneeY, rAnkX, rAnkY, this.SHIN_LEN, shinSX);
+
+                const footS = 1.0 - ss(0.18, 0.68, wLotus);
+                if (footS > 0.02) {
+                    this._setBone(24, lAnkX, lAnkY, lShinA - Math.PI * 0.5 - 0.06 * neckArchP, footS, footS, 1);
+                    this._setBone(25, rAnkX, rAnkY, rShinA - Math.PI * 0.5 + 0.06 * neckArchP, footS, footS, 1);
+                }
+
+                const lotusFade = ss(0.76, 1.0, wLotus);
+                this.uniforms.uLotusFade.value = lotusFade;
+                if (lotusFade > 0.01) {
+                    fgActive = true;
+                    this._setBone(21, hipX, hipY, torsoRot, 0.88 + 0.12 * lotusFade, 0.88 + 0.12 * lotusFade, 1);
+                }
+
+                // Arms & Hands
+                const shSpread = useMonkBody ? 0.43 : 0.45;
+                const [lShX, lShY] = toTorsoWorld(-shSpread, 0.00);
+                const [rShX, rShY] = toTorsoWorld( shSpread, 0.00);
+                this._setBone(4, lShX, lShY, 0, 1.0, 1.0, 1);
+                this._setBone(8, rShX, rShY, 0, 1.0, 1.0, 1);
+
+                const gripLX = anchorX - 0.62;
+                const gripLY = this._barY() + barFlexY;
+                const gripRX = anchorX + 0.62;
+                const gripRY = this._barY() + barFlexY;
+
+                const [gLEx, gLEy, gLWx, gLWy] = this._solve2BoneIK(lShX, lShY, gripLX, gripLY, this.UP_ARM_LEN, this.LO_ARM_LEN,  1);
+                const [gREx, gREy, gRWx, gRWy] = this._solve2BoneIK(rShX, rShY, gripRX, gripRY, this.UP_ARM_LEN, this.LO_ARM_LEN, -1);
+
+                const gLUpA = Math.atan2(gLEy - lShY, gLEx - lShX);
+                const gLLoA = Math.atan2(gLWy - gLEy, gLWx - gLEx);
+                const gRUpA = Math.atan2(gREy - rShY, gREx - rShX);
+                const gRLoA = Math.atan2(gRWy - gREy, gRWx - gREx);
+
+                const floatA = Math.sin(elapsed * 1.15) * 0.020;
+                const nLUpA = -2.38 + torsoRot + floatA;
+                const nLLoA = -2.30 + torsoRot + floatA * 1.15;
+                const nRUpA = -0.76 + torsoRot - floatA;
+                const nRLoA = -0.84 + torsoRot - floatA * 1.15;
+
+                const mLUpA = -1.80 + torsoRot + floatA * 0.35;
+                const mLLoA = -2.56 + torsoRot - floatA * 0.25;
+                const mRUpA = -1.34 + torsoRot - floatA * 0.35;
+                const mRLoA = -0.58 + torsoRot + floatA * 0.25;
+
+                const restLUpA = useMonkBody ? mLUpA : nLUpA;
+                const restLLoA = useMonkBody ? mLLoA : nLLoA;
+                const restRUpA = useMonkBody ? mRUpA : nRUpA;
+                const restRLoA = useMonkBody ? mRLoA : nRLoA;
+
+                const sweepOut = Math.sin(grabP * Math.PI) * 0.16;
+                const lUpA = lerpAng(restLUpA, gLUpA, grabP) - sweepOut;
+                const lLoA = lerpAng(restLLoA, gLLoA, grabP) - sweepOut * 0.4;
+                const rUpA = lerpAng(restRUpA, gRUpA, grabP) + sweepOut;
+                const rLoA = lerpAng(restRLoA, gRLoA, grabP) + sweepOut * 0.4;
+
+                const lElbX = lShX + Math.cos(lUpA) * this.UP_ARM_LEN;
+                const lElbY = lShY + Math.sin(lUpA) * this.UP_ARM_LEN;
+                const lWrX  = lElbX + Math.cos(lLoA) * this.LO_ARM_LEN;
+                const lWrY  = lElbY + Math.sin(lLoA) * this.LO_ARM_LEN;
+
+                const rElbX = rShX + Math.cos(rUpA) * this.UP_ARM_LEN;
+                const rElbY = rShY + Math.sin(rUpA) * this.UP_ARM_LEN;
+                const rWrX  = rElbX + Math.cos(rLoA) * this.LO_ARM_LEN;
+                const rWrY  = rElbY + Math.sin(rLoA) * this.LO_ARM_LEN;
+
+                this._orientBone(1, lShX, lShY, lElbX, lElbY, this.UP_ARM_LEN);
+                this._orientBone(2, lElbX, lElbY, lWrX, lWrY, this.LO_ARM_LEN);
+                this._orientBone(5, rShX, rShY, rElbX, rElbY, this.UP_ARM_LEN);
+                this._orientBone(6, rElbX, rElbY, rWrX, rWrY, this.LO_ARM_LEN);
+
+                const isGripping = grabP > 0.86;
+                if (isGripping) {
+                    fgActive = true;
+                    this.boneSV[3].z = 0;
+                    this.boneSV[7].z = 0;
+                    this._setBone(22, gripLX, gripLY, 0, 1.0, 1.0, 1);
+                    this._setBone(23, gripRX, gripRY, 0, 1.0, 1.0, 1);
+                } else {
+                    const relax = 1.0 - grabP;
+                    const lForeRot = lLoA - Math.PI * 0.5;
+                    const rForeRot = rLoA - Math.PI * 0.5;
+                    if (useMonkBody) {
+                        this.boneSV[3].z = 0;
+                        this.boneSV[7].z = 0;
+                        const mudraLRot = lerpAng(lLoA + Math.PI, torsoRot + 0.08, relax);
+                        const mudraRRot = lerpAng(rLoA,           torsoRot - 0.08, relax);
+                        this._setBone( 9, lWrX, lWrY, mudraLRot, 1.02, 1.02, 1);
+                        this._setBone(10, rWrX, rWrY, mudraRRot, 1.02, 1.02, 1);
+                    } else {
+                        this._setBone(3, lWrX, lWrY, lForeRot - 0.08 * relax, 1.0, 1.0, 1);
+                        this._setBone(7, rWrX, rWrY, rForeRot + 0.08 * relax, 1.0, 1.0, 1);
+                    }
+                }
+
+                const showHalo = this.qualityLevel === 'high';
+                for (let i = 0; i < 3; i++) {
+                    this.fgTierMeshes[i].visible = fgActive && (i < 2 || showHalo);
+                }
+                this.auraMesh.position.set(torsoX, torsoY - 0.65, 0);
+            }
+
+            update(dt, elapsed, currentMouseNDC, sharedRay = null) {
+                if (this.visibilityAlpha <= 0.003) {
+                    this.rootGroup.visible = false;
+                    return;
+                }
+                if (!this.isBuilt) {
+                    this.ensureBuilt();
+                }
+                this.rootGroup.visible = true;
+                this.uniforms.uOverlayAlpha.value = this.visibilityAlpha;
+                if (this.basePlateMat) {
+                    this.basePlateMat.opacity = 0.85 * this.visibilityAlpha;
+                }
+
+                const themeMix = this.sharedUniforms.uColorTheme.value;
+                this._activeThemeColor.copy(this._redThemeColor).lerp(this._blueThemeColor, themeMix);
+
+                if (currentMouseNDC.distanceToSquared(this._lastPointerNDC) > 0.00001) {
+                    this._lastPointerNDC.copy(currentMouseNDC);
+                    this.onPointerMove(currentMouseNDC.x, currentMouseNDC.y, sharedRay);
+                }
+
+                const targetBlack = this.config.useBlackFill ? 1.0 : 0.0;
+                this.uniforms.uBlackFill.value += (targetBlack - this.uniforms.uBlackFill.value) * Math.min(1.0, dt * 14.0);
+                this._syncPaletteUniforms(themeMix, this.uniforms.uBlackFill.value);
+
+                const s = this.state;
+                s.smoothedProximity += (s.proximity - s.smoothedProximity) * Math.min(1.0, dt * 10.0);
+
+                const transDiff = s.altSkillTarget - s.transitionMix;
+                const isTrans = Math.abs(transDiff) > 0.001;
+
+                if (isTrans) {
+                    s.mode = 'TRANS';
+                    const transRate = 0.40;
+                    s.transitionMix += Math.sign(transDiff) * Math.min(Math.abs(transDiff), dt * transRate);
+                    if (Math.abs(s.altSkillTarget - s.transitionMix) <= 0.001) {
+                        s.transitionMix = s.altSkillTarget;
+                        if (s.pendingSkillTarget !== null) {
+                            s.altSkillTarget = s.pendingSkillTarget;
+                            s.pendingSkillTarget = null;
+                            s.mode = 'TRANS';
+                        } else {
+                            s.mode = 'IDLE';
+                        }
+                    }
+                } else {
+                    s.mode = s.isHovering ? 'HOVER' : 'IDLE';
+                }
+
+                const tgtEnergy = isTrans ? 0.68 : (s.isHovering ? 0.35 + 0.55 * s.smoothedProximity : 0.0);
+                s.energy += (tgtEnergy - s.energy) * Math.min(1.0, dt * 7.0);
+
+                this.uniforms.uTime.value = elapsed;
+                this.uniforms.uEnergy.value = s.energy;
+                this.uniforms.uDrive.value = this.config.glitchDrive;
+
+                if (this.auraMesh && this.auraMesh.visible) {
+                    this.auraMat.color.copy(this._activeThemeColor);
+                    this.auraMat.opacity = (0.12 + s.energy * 0.22) * this.config.glitchDrive * this.visibilityAlpha;
+                }
+
+                this._idleKinematicsAccum += dt;
+                const allowIdleTick = this._idleKinematicsAccum >= 0.05;
+                if (allowIdleTick) {
+                    this._idleKinematicsAccum = 0.0;
+                }
+
+                const busy = s.mode === 'TRANS' || s.energy > 0.01;
+                if (busy || allowIdleTick) {
+                    this._applyKinematics(s.energy, elapsed);
+                }
+            }
+        }
+
+        window.CalisthenicsNeckChinOverlay = CalisthenicsNeckChinOverlay;
+
+        // ============================================================================
         // 2. MAIN WALLPAPER APPLICATION & UNIFIED SCENE SETUP
         // ============================================================================
         function initSceneApp() {
@@ -8020,11 +9499,19 @@
             const ringsXyStrapR = document.getElementById('rings-xy-strap-r');
             const calisthenicsRingsScaleSlider = document.getElementById('calisthenics-rings-scale-slider');
             const calisthenicsRingsScaleReadout = document.getElementById('calisthenics-rings-scale-readout');
+            const calisthenicsNeckCard = document.getElementById('calisthenics-neck-card');
+            const toggleCalisthenicsNeckBtn = document.getElementById('toggle-calisthenics-neck-btn');
+            const calisthenicsNeckSubmenu = document.getElementById('calisthenics-neck-submenu');
+            const calisthenicsNeckYSlider = document.getElementById('calisthenics-neck-y-slider');
+            const calisthenicsNeckYReadout = document.getElementById('calisthenics-neck-y-readout');
+            const calisthenicsNeckScaleSlider = document.getElementById('calisthenics-neck-scale-slider');
+            const calisthenicsNeckScaleReadout = document.getElementById('calisthenics-neck-scale-readout');
             const calisthenicsStyleWrap = document.getElementById('calisthenics-style-wrap');
             const toggleCalisthenicsStyleBtn = document.getElementById('toggle-calisthenics-style-btn');
             const calisthenicsSkillsWrap = document.getElementById('calisthenics-skills-wrap');
             const calisthenicsLeftSkillBtn = document.getElementById('calisthenics-left-skill-btn');
             const calisthenicsRingsSkillBtn = document.getElementById('calisthenics-rings-skill-btn');
+            const calisthenicsNeckSkillBtn = document.getElementById('calisthenics-neck-skill-btn');
             const calisthenicsRightSkillBtn = document.getElementById('calisthenics-right-skill-btn');
             const calisthenicsDriveWrap = document.getElementById('calisthenics-drive-wrap');
             const calisthenicsDriveSlider = document.getElementById('calisthenics-drive-slider');
@@ -8205,7 +9692,7 @@
             scene.add(blenderGridGroup);
 
             // ============================================================================
-            // 3. SHARED UNIFORMS & AMBIENT RADIAL BACKGROUND SHADER
+            // 3. SHARED UNIFORMS & AMBIENT RADIAL BACKGROUND QUAD (Early-Z Occluded)
             // ============================================================================
             const logoPulseCenters = [
                 new THREE.Vector3(),
@@ -8223,13 +9710,7 @@
             const sharedUniforms = {
                 uRayOrigin: { value: new THREE.Vector3(0, 0, BASE_CAM_Z) },
                 uRayDir: { value: new THREE.Vector3(0, 0, -1) },
-                uRadius: {
-                    value: THREE.MathUtils.clamp(
-                        WALLPAPER_DEFAULTS.hoverWireframeRadius !== undefined ? WALLPAPER_DEFAULTS.hoverWireframeRadius : 2.35,
-                        0.30,
-                        5.50
-                    )
-                },
+                uRadius: { value: WALLPAPER_DEFAULTS.hoverWireframeRadius !== undefined ? WALLPAPER_DEFAULTS.hoverWireframeRadius : 2.00 },
                 uSquishGlow: { value: 0.0 },
                 uColorTheme: { value: isInitialBlue ? 1.0 : 0.0 },
                 uHasPulses: { value: 0.0 },
@@ -8238,78 +9719,78 @@
             };
 
             const bgUniforms = {
-                uAspect: { value: window.innerWidth / window.innerHeight },
-                uPointerOffset: { value: new THREE.Vector2(0, 0) },
                 uColorTheme: sharedUniforms.uColorTheme,
+                uPointerOffset: { value: new THREE.Vector2(0, 0) },
+                uAspect: { value: window.innerWidth / window.innerHeight },
+                uBgGlowIntensity: { value: WALLPAPER_DEFAULTS.bgGlowIntensity !== undefined ? WALLPAPER_DEFAULTS.bgGlowIntensity : 0.50 },
                 uBlenderMode: { value: 0.0 },
-                uSnowAmount: { value: WALLPAPER_DEFAULTS.snowEnabled ? 1.0 : 0.0 },
-                uBgGlowIntensity: {
-                    value: THREE.MathUtils.clamp(
-                        WALLPAPER_DEFAULTS.bgGlowIntensity !== undefined ? WALLPAPER_DEFAULTS.bgGlowIntensity : 1.0,
-                        0.0,
-                        2.0
-                    )
-                },
+                uSnowAmount: { value: WALLPAPER_DEFAULTS.snowEnabled ? 0.25 : 0.0 },
                 uTime: { value: 0.0 }
             };
 
-            const bgMesh = new THREE.Mesh(
-                new THREE.PlaneGeometry(2, 2),
-                new THREE.ShaderMaterial({
-                    uniforms: bgUniforms,
-                    depthTest: true,
-                    depthWrite: false,
-                    vertexShader: `
-                        varying vec2 vUv;
-                        void main() {
-                            vUv = uv;
-                            gl_Position = vec4(position.xy, 0.9999, 1.0);
-                        }
-                    `,
-                    fragmentShader: `
-                        uniform float uAspect;
-                        uniform vec2 uPointerOffset;
-                        uniform float uColorTheme;
-                        uniform float uBlenderMode;
-                        uniform float uSnowAmount;
-                        uniform float uBgGlowIntensity;
-                        uniform float uTime;
-                        varying vec2 vUv;
+            const bgGeo = new THREE.PlaneGeometry(2, 2);
+            const bgMat = new THREE.ShaderMaterial({
+                uniforms: bgUniforms,
+                depthTest: true,
+                depthWrite: false,
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position.xy, 0.9999, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uColorTheme;
+                    uniform vec2 uPointerOffset;
+                    uniform float uAspect;
+                    uniform float uBgGlowIntensity;
+                    uniform float uBlenderMode;
+                    uniform float uSnowAmount;
+                    uniform float uTime;
+                    varying vec2 vUv;
 
-                        void main() {
-                            vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
-                            vec2 center = uPointerOffset * vec2(0.10 * uAspect, 0.10);
-                            float d = length(p - center);
+                    void main() {
+                        vec2 p = (vUv - 0.5) * 2.0;
+                        p.x *= uAspect;
 
-                            vec3 redBase = vec3(0.014, 0.004, 0.006);
-                            vec3 redGlow = vec3(0.18, 0.016, 0.022);
-                            vec3 blueBase = vec3(0.005, 0.011, 0.022);
-                            vec3 blueGlow = vec3(0.025, 0.095, 0.205);
+                        vec2 centerOff = uPointerOffset * vec2(0.18 * uAspect, 0.14);
+                        float dCenter = length(p - centerOff);
+                        float dOrigin = length(p);
 
-                            vec3 baseCol = mix(redBase, blueBase, uColorTheme);
-                            vec3 glowCol = mix(redGlow, blueGlow, uColorTheme);
+                        vec3 darkVoid = mix(vec3(0.012, 0.002, 0.004), vec3(0.004, 0.010, 0.024), uColorTheme);
+                        vec3 innerGlowCol = mix(vec3(0.28, 0.024, 0.028), vec3(0.045, 0.145, 0.310), uColorTheme);
+                        vec3 outerAuraCol = mix(vec3(0.11, 0.008, 0.014), vec3(0.018, 0.058, 0.140), uColorTheme);
 
-                            float radial = exp(-d * d * 2.45);
-                            float breathe = 0.92 + 0.08 * sin(uTime * 0.75);
-                            float bottomFrost = smoothstep(0.42, 0.0, vUv.y) * uSnowAmount * 0.045;
-                            vec3 frostCol = mix(vec3(0.30, 0.10, 0.14), vec3(0.14, 0.34, 0.58), uColorTheme);
+                        float pulse = 0.94 + 0.06 * sin(uTime * 0.75);
+                        float coreGlow = exp(-dCenter * dCenter * 0.68) * pulse;
+                        float wideGlow = exp(-dOrigin * dOrigin * 0.22);
 
-                            vec3 col = baseCol + glowCol * radial * breathe * uBgGlowIntensity + frostCol * bottomFrost;
-                            vec3 blenderCol = mix(vec3(0.12, 0.12, 0.13), vec3(0.20, 0.20, 0.22), vUv.y);
-                            col = mix(col, blenderCol, uBlenderMode);
+                        vec3 col = darkVoid + (innerGlowCol * coreGlow + outerAuraCol * wideGlow) * uBgGlowIntensity;
 
-                            gl_FragColor = vec4(col, 1.0);
-                        }
-                    `
-                })
-            );
+                        // Subtle crisp winter frost horizon tint when snow is active
+                        float frostGrad = smoothstep(0.65, -1.0, p.y) * uSnowAmount * 0.09;
+                        col += mix(vec3(0.20, 0.08, 0.10), vec3(0.08, 0.20, 0.34), uColorTheme) * frostGrad;
+
+                        // Subtle vignette
+                        col *= (1.0 - smoothstep(1.15, 2.55, dOrigin) * 0.38);
+
+                        // Neutral dark Blender viewport background when in Blender 3D mode
+                        vec3 blenderBg = mix(vec3(0.095, 0.098, 0.106), vec3(0.055, 0.058, 0.064), clamp(dOrigin * 0.5, 0.0, 1.0));
+                        col = mix(col, blenderBg, uBlenderMode);
+
+                        gl_FragColor = vec4(col, 1.0);
+                    }
+                `
+            });
+            const bgMesh = new THREE.Mesh(bgGeo, bgMat);
             bgMesh.frustumCulled = false;
             bgMesh.matrixAutoUpdate = false;
-            bgMesh.renderOrder = -50;
+            bgMesh.renderOrder = 10;
             scene.add(bgMesh);
 
             // ============================================================================
-            // 4. INSTANTIATE 3D MATH MATRIX BACKDROP LAYER
+            // 4. INSTANTIATE 3D COAXIAL MATH MATRIX BACKDROP LAYER
             // ============================================================================
             let isBackdropEnabled = Boolean(WALLPAPER_DEFAULTS.backdropEnabled);
             let isBackdropPulseOnClick = WALLPAPER_DEFAULTS.backdropPulseOnClick !== false;
@@ -8323,16 +9804,18 @@
                 gridSpacing: WALLPAPER_DEFAULTS.backdropGridSpacing !== undefined ? WALLPAPER_DEFAULTS.backdropGridSpacing : 1.00,
                 boreSightLock: WALLPAPER_DEFAULTS.backdropBoreSightLock !== undefined ? WALLPAPER_DEFAULTS.backdropBoreSightLock : 0.76,
                 gridIntensity: WALLPAPER_DEFAULTS.backdropGridIntensity !== undefined ? WALLPAPER_DEFAULTS.backdropGridIntensity : 0.50,
-                wireframeRadius: sharedUniforms.uRadius.value
+                wireframeRadius: WALLPAPER_DEFAULTS.hoverWireframeRadius !== undefined ? WALLPAPER_DEFAULTS.hoverWireframeRadius : 2.00
             });
 
             // ============================================================================
-            // 4B. INSTANTIATE 3D CALISTHENICS SKILL OVERLAYS (CORNERS + CEILING RINGS)
+            // 4B. INSTANTIATE 3D CALISTHENICS SKILL OVERLAYS (CORNERS + CEILING RINGS + CENTER BAR)
             // ============================================================================
             let isCalisthenicsEnabled = WALLPAPER_DEFAULTS.calisthenicsEnabled !== false;
             let isCalisthenicsRingsEnabled = WALLPAPER_DEFAULTS.calisthenicsRingsEnabled !== false;
+            let isCalisthenicsNeckEnabled = WALLPAPER_DEFAULTS.calisthenicsNeckEnabled !== false;
             let currentCalisthenicsVisibility = isCalisthenicsEnabled ? 1.0 : 0.0;
             let currentRingsVisibility = (isCalisthenicsEnabled && isCalisthenicsRingsEnabled) ? 1.0 : 0.0;
+            let currentNeckVisibility = (isCalisthenicsEnabled && isCalisthenicsNeckEnabled) ? 1.0 : 0.0;
             const calisthenicsOverlay = new CalisthenicsDualOverlay(scene, camera, sharedUniforms, {
                 enabled: isCalisthenicsEnabled,
                 useBlackFill: WALLPAPER_DEFAULTS.calisthenicsUseBlackFill !== false,
@@ -8348,6 +9831,14 @@
                 hangDrop: WALLPAPER_DEFAULTS.calisthenicsRingsHangDrop !== undefined ? WALLPAPER_DEFAULTS.calisthenicsRingsHangDrop : 0.00,
                 hangX: WALLPAPER_DEFAULTS.calisthenicsRingsHangX !== undefined ? WALLPAPER_DEFAULTS.calisthenicsRingsHangX : 0.00,
                 globalScale: WALLPAPER_DEFAULTS.calisthenicsRingsScale !== undefined ? WALLPAPER_DEFAULTS.calisthenicsRingsScale : 0.34
+            });
+            const neckChinOverlay = new CalisthenicsNeckChinOverlay(scene, camera, sharedUniforms, {
+                enabled: isCalisthenicsEnabled && isCalisthenicsNeckEnabled,
+                useBlackFill: WALLPAPER_DEFAULTS.calisthenicsUseBlackFill !== false,
+                glitchDrive: WALLPAPER_DEFAULTS.calisthenicsGlitchDrive !== undefined ? WALLPAPER_DEFAULTS.calisthenicsGlitchDrive : 1.00,
+                initialSkill: WALLPAPER_DEFAULTS.calisthenicsNeckDefaultSkill !== undefined ? WALLPAPER_DEFAULTS.calisthenicsNeckDefaultSkill : 0,
+                verticalOffset: WALLPAPER_DEFAULTS.calisthenicsNeckVerticalOffset !== undefined ? WALLPAPER_DEFAULTS.calisthenicsNeckVerticalOffset : 0.00,
+                globalScale: WALLPAPER_DEFAULTS.calisthenicsNeckScale !== undefined ? WALLPAPER_DEFAULTS.calisthenicsNeckScale : 0.34
             });
 
             // ============================================================================
@@ -8719,13 +10210,16 @@
 
                 let fallbackCanvasTex = null;
 
-                function drawCenteredToCanvas(imgElement) {
+                function drawCenteredToCanvas(imgElement, forcedW = 0, forcedH = 0) {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     const pad = 96;
                     const availW = canvas.width - pad * 2;
                     const availH = canvas.height - pad * 2;
-                    const imgW = imgElement.naturalWidth || imgElement.width || 512;
-                    const imgH = imgElement.naturalHeight || imgElement.height || 596;
+                    const natW = forcedW > 0 ? forcedW : (imgElement.naturalWidth || imgElement.width || 0);
+                    const natH = forcedH > 0 ? forcedH : (imgElement.naturalHeight || imgElement.height || 0);
+                    // If an un-normalized SVG reports 0x0 intrinsic size, draw into a square box so its own preserveAspectRatio fits cleanly
+                    const imgW = natW > 0 ? natW : availW;
+                    const imgH = natH > 0 ? natH : availH;
                     const scale = Math.min(availW / imgW, availH / imgH);
                     const drawW = imgW * scale;
                     const drawH = imgH * scale;
@@ -8750,6 +10244,122 @@
                         fallbackCanvasTex.needsUpdate = true;
                         tuxUniforms.uMap.value = fallbackCanvasTex;
                     }
+                }
+
+                // Normalizes SVGs with percentage or missing width/height (like Wikimedia's Tux.svg with
+                // width="100%" height="100%") into concrete pixel dimensions matching their exact viewBox,
+                // preventing Chromium/Firefox canvas drawImage() from squishing them against a 300x150 default box.
+                function loadTuxUrl(candidateUrl, onLoaded, onFailed) {
+                    const isHttp = /^https?:/i.test(candidateUrl);
+                    const looksLikeSvg = /\.svg(?:$|[?#])/i.test(candidateUrl) || /^data:image\/svg\+xml/i.test(candidateUrl);
+
+                    const loadDirectImage = () => {
+                        const img = new Image();
+                        if (isHttp) img.crossOrigin = 'anonymous';
+                        img.onload = () => onLoaded(img, 0, 0);
+                        img.onerror = () => { if (onFailed) onFailed(); };
+                        img.src = candidateUrl;
+                    };
+
+                    if (!looksLikeSvg || typeof fetch !== 'function' || typeof DOMParser === 'undefined') {
+                        loadDirectImage();
+                        return;
+                    }
+
+                    fetch(candidateUrl, isHttp ? { mode: 'cors' } : undefined)
+                        .then((res) => {
+                            if (!res.ok) {
+                                const err = new Error('HTTP ' + res.status);
+                                err.httpStatus = res.status;
+                                throw err;
+                            }
+                            return res.text();
+                        })
+                        .then((svgText) => {
+                            if (!svgText || svgText.indexOf('<svg') === -1) {
+                                loadDirectImage();
+                                return;
+                            }
+                            const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+                            const svgEl = doc.documentElement;
+                            if (!svgEl || svgEl.tagName.toLowerCase().indexOf('svg') === -1 || doc.querySelector('parsererror')) {
+                                loadDirectImage();
+                                return;
+                            }
+
+                            const parseSvgLen = (val) => {
+                                if (!val || /%/.test(val)) return 0;
+                                const m = String(val).trim().match(/^([0-9]*\.?[0-9]+)(px|pt|pc|mm|cm|in)?$/i);
+                                if (!m) return 0;
+                                const n = parseFloat(m[1]);
+                                const unit = (m[2] || 'px').toLowerCase();
+                                const mult =
+                                    unit === 'pt' ? 96 / 72 :
+                                    unit === 'pc' ? 16 :
+                                    unit === 'mm' ? 96 / 25.4 :
+                                    unit === 'cm' ? 96 / 2.54 :
+                                    unit === 'in' ? 96 : 1;
+                                return n * mult;
+                            };
+
+                            let vbW = 0, vbH = 0;
+                            const vbAttr = svgEl.getAttribute('viewBox');
+                            if (vbAttr) {
+                                const parts = vbAttr.trim().split(/[\s,]+/).map(Number);
+                                if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+                                    vbW = parts[2];
+                                    vbH = parts[3];
+                                }
+                            }
+                            if (!(vbW > 0 && vbH > 0)) {
+                                const pw = parseSvgLen(svgEl.getAttribute('width'));
+                                const ph = parseSvgLen(svgEl.getAttribute('height'));
+                                if (pw > 0 && ph > 0) {
+                                    vbW = pw;
+                                    vbH = ph;
+                                    svgEl.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+                                }
+                            }
+                            if (!(vbW > 0 && vbH > 0)) {
+                                loadDirectImage();
+                                return;
+                            }
+
+                            const pad = 96;
+                            const avail = canvas.width - pad * 2;
+                            const fitScale = Math.min(avail / vbW, avail / vbH);
+                            const targetW = Math.max(1, Math.round(vbW * fitScale));
+                            const targetH = Math.max(1, Math.round(vbH * fitScale));
+
+                            if (!svgEl.getAttribute('xmlns')) {
+                                svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                            }
+                            svgEl.setAttribute('width', `${targetW}`);
+                            svgEl.setAttribute('height', `${targetH}`);
+                            svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+                            const serialized = new XMLSerializer().serializeToString(svgEl);
+                            const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+                            const blobUrl = URL.createObjectURL(blob);
+
+                            const normImg = new Image();
+                            normImg.onload = () => {
+                                URL.revokeObjectURL(blobUrl);
+                                onLoaded(normImg, targetW, targetH);
+                            };
+                            normImg.onerror = () => {
+                                URL.revokeObjectURL(blobUrl);
+                                loadDirectImage();
+                            };
+                            normImg.src = blobUrl;
+                        })
+                        .catch((err) => {
+                            if (err && err.httpStatus && err.httpStatus >= 400) {
+                                if (onFailed) onFailed();
+                            } else {
+                                loadDirectImage();
+                            }
+                        });
                 }
 
                 const fallbackTuxSvg = `
@@ -8826,12 +10436,10 @@
 
                 window.__applyNixLocalTux = function(localUrl) {
                     if (!localUrl) return;
-                    const nixImg = new Image();
-                    nixImg.onload = () => {
+                    loadTuxUrl(localUrl, (nixImg, fw, fh) => {
                         officialLoaded = true;
-                        drawCenteredToCanvas(nixImg);
-                    };
-                    nixImg.src = localUrl;
+                        drawCenteredToCanvas(nixImg, fw, fh);
+                    });
                 };
 
                 const officialTuxUrls = [
@@ -8845,19 +10453,17 @@
                 function tryLoadOfficialTux() {
                     if (urlIdx >= officialTuxUrls.length) return;
                     const candidateUrl = officialTuxUrls[urlIdx];
-                    const officialImg = new Image();
-                    if (/^https?:/i.test(candidateUrl)) {
-                        officialImg.crossOrigin = 'anonymous';
-                    }
-                    officialImg.onload = () => {
-                        officialLoaded = true;
-                        drawCenteredToCanvas(officialImg);
-                    };
-                    officialImg.onerror = () => {
-                        urlIdx++;
-                        tryLoadOfficialTux();
-                    };
-                    officialImg.src = candidateUrl;
+                    loadTuxUrl(
+                        candidateUrl,
+                        (officialImg, fw, fh) => {
+                            officialLoaded = true;
+                            drawCenteredToCanvas(officialImg, fw, fh);
+                        },
+                        () => {
+                            urlIdx++;
+                            tryLoadOfficialTux();
+                        }
+                    );
                 }
 
                 tryLoadOfficialTux();
@@ -9862,6 +11468,7 @@
             }
 
             const pileHeights = new Float32Array(NUM_PILE_BINS);
+            const pileBaseHeights = new Float32Array(NUM_PILE_BINS);
             const pileTempHeights = new Float32Array(NUM_PILE_BINS);
             const lastUploadedPileHeights = new Float32Array(NUM_PILE_BINS).fill(-1.0);
             let lastUploadedBankSpanW = -1.0;
@@ -9869,6 +11476,7 @@
             const stationMinCoverH = new Float32Array(NUM_PILE_BINS);
             const stationMaxCapH = new Float32Array(NUM_PILE_BINS);
             const stationIsAthleteSpot = new Uint8Array(NUM_PILE_BINS);
+            let pileInitialized = false;
 
             // Static scratch buffers for zero-GC snowbank deposition & flake-shatter impacts
             const SNOW_MOUND_WEIGHTS = new Float32Array([0.14, 0.24, 0.36, 0.24, 0.14]);
@@ -9900,8 +11508,50 @@
                 return { halfW, halfH };
             }
 
-            // Pre-computes per-bin station snow height caps & athlete-spot flags only when layout/visibility changes.
-            // When `restoreMatCover` is true (e.g. re-enabling Calisthenics), restores snow height to cover the gray floor mats.
+            // Pre-computes per-bin station snow height caps & resting contour only when layout/visibility changes.
+            function getCombinedStationSnowProfile(worldX, defaultMaxH, forceFullStrength = false) {
+                const dual = calisthenicsOverlay.getStationSnowProfileAtWorldX(worldX, defaultMaxH, forceFullStrength);
+                const neck = isCalisthenicsNeckEnabled
+                    ? neckChinOverlay.getStationSnowProfileAtWorldX(worldX, defaultMaxH, forceFullStrength)
+                    : { minCoverH: 0.0, maxCapH: defaultMaxH, stationWeight: 0.0, coverH: 0.0, slopeWeight: 0.0 };
+                return {
+                    minCoverH: Math.max(dual.minCoverH, neck.minCoverH),
+                    maxCapH: Math.min(dual.maxCapH, neck.maxCapH),
+                    stationWeight: Math.max(dual.stationWeight, neck.stationWeight),
+                    plCoverH: dual.plCoverH,
+                    plSlopeW: dual.plSlopeW,
+                    flCoverH: dual.flCoverH,
+                    flSlopeW: dual.flSlopeW,
+                    neckCoverH: neck.coverH,
+                    neckSlopeW: neck.slopeWeight
+                };
+            }
+
+            // Resting default snowbank contour: Planche baseplate level with subtle wavy drifts across
+            // the spaces between athletes, dropping off seamlessly at Neck Hold & Front Lever bases.
+            function computeDefaultSnowBaseHeight(u, profile, applyAthletes, defaultMaxH) {
+                const plScale = Math.max(0.15, calisthenicsOverlay.config.globalScale);
+                const plancheBaseH = 1.836 * plScale;
+                const subtleWave =
+                    0.042 * Math.sin(u * Math.PI * 5.0 + 0.35) +
+                    0.024 * Math.cos(u * Math.PI * 11.0 + 1.15) +
+                    0.012 * Math.sin(u * Math.PI * 17.0 + 2.40);
+                let h = Math.max(0.10, plancheBaseH + subtleWave);
+                if (applyAthletes && profile) {
+                    if (profile.plSlopeW > 0.001) {
+                        h = THREE.MathUtils.lerp(h, profile.plCoverH, profile.plSlopeW);
+                    }
+                    if (profile.neckSlopeW > 0.001) {
+                        h = THREE.MathUtils.lerp(h, profile.neckCoverH, profile.neckSlopeW);
+                    }
+                    if (profile.flSlopeW > 0.001) {
+                        h = THREE.MathUtils.lerp(h, profile.flCoverH, profile.flSlopeW);
+                    }
+                    h = Math.min(profile.maxCapH, h);
+                }
+                return Math.min(defaultMaxH, h);
+            }
+
             function refreshStationSnowCaps(restoreMatCover = false) {
                 const pileBounds = getVisibleBoundsAtZ(SNOW_BASE_Z);
                 const spanW = pileBounds.halfW * 1.05;
@@ -9909,24 +11559,34 @@
                 const defaultMaxH = pileBounds.halfH * 0.40;
                 const applyAthletes = isCalisthenicsEnabled && !snowIgnoreAthletes;
                 for (let b = 0; b < NUM_PILE_BINS; b++) {
+                    const u = b / (NUM_PILE_BINS - 1);
+                    const prevBaseH = pileBaseHeights[b];
+                    let profile = null;
                     if (applyAthletes) {
-                        const binWorldX = ((b / (NUM_PILE_BINS - 1)) * 2.0 - 1.0) * spanW;
-                        const profile = calisthenicsOverlay.getStationSnowProfileAtWorldX(binWorldX, defaultMaxH, true);
+                        const binWorldX = (u * 2.0 - 1.0) * spanW;
+                        profile = getCombinedStationSnowProfile(binWorldX, defaultMaxH, true);
                         stationMinCoverH[b] = profile.minCoverH;
                         stationMaxCapH[b] = profile.maxCapH;
                         // Only mark bins that sit directly on the gray floor mat itself (stationWeight >= 0.75)
                         stationIsAthleteSpot[b] = profile.stationWeight >= 0.75 ? 1 : 0;
-                        if (restoreMatCover && isSnowPileEnabled) {
-                            pileHeights[b] = Math.min(profile.maxCapH, Math.max(pileHeights[b], profile.minCoverH));
-                        }
                     } else {
                         stationMinCoverH[b] = 0.0;
                         stationMaxCapH[b] = defaultMaxH;
                         stationIsAthleteSpot[b] = 0;
                     }
+                    const nextBaseH = computeDefaultSnowBaseHeight(u, profile, applyAthletes, defaultMaxH);
+                    pileBaseHeights[b] = nextBaseH;
+                    if (pileInitialized && isSnowPileEnabled) {
+                        const delta = pileHeights[b] - prevBaseH;
+                        let targetH = Math.min(stationMaxCapH[b], Math.max(0.04, nextBaseH + delta));
+                        if (restoreMatCover && applyAthletes && profile) {
+                            targetH = Math.min(stationMaxCapH[b], Math.max(targetH, profile.minCoverH));
+                        }
+                        pileHeights[b] = targetH;
+                    }
                 }
-                if (restoreMatCover && isSnowPileEnabled) {
-                    // Keep any resting shards aligned with the restored snowbank surface
+                if (pileInitialized && isSnowPileEnabled) {
+                    // Keep any resting shards aligned with the updated snowbank surface
                     for (let s = 0; s < activeShardCount; s++) {
                         const idx4 = s * 4;
                         if (shardRotArray[idx4 + 3] > 0.002 && shardVelY[s] === 0.0) {
@@ -10325,25 +11985,15 @@
                     fallRotArray[i * 4 + 3] = 0.0;
                 }
 
+                pileInitialized = false;
                 refreshStationSnowCaps();
                 lastUploadedPileHeights.fill(-1.0);
                 const pileBounds = getVisibleBoundsAtZ(SNOW_BASE_Z);
                 const spanW = pileBounds.halfW * 1.05;
-                const defaultMaxH = pileBounds.halfH * 0.40;
-                const applyAthletesInit = isCalisthenicsEnabled && !snowIgnoreAthletes;
                 for (let b = 0; b < NUM_PILE_BINS; b++) {
-                    const u = b / (NUM_PILE_BINS - 1);
-                    const binWorldX = (u * 2.0 - 1.0) * spanW;
-                    const profile = applyAthletesInit
-                        ? calisthenicsOverlay.getStationSnowProfileAtWorldX(binWorldX, defaultMaxH)
-                        : { minCoverH: 0.0, maxCapH: defaultMaxH };
-                    // Smooth, gently rolling snowdrift swells (not ripply, not ruler-flat)
-                    const wave = 0.14
-                        + 0.052 * Math.sin(u * Math.PI * 3.0 + 0.2)
-                        + 0.028 * Math.cos(u * Math.PI * 7.0 + 1.1)
-                        + 0.014 * Math.sin(u * Math.PI * 11.0 + 2.3);
-                    pileHeights[b] = Math.min(profile.maxCapH, Math.max(wave, profile.minCoverH));
+                    pileHeights[b] = pileBaseHeights[b];
                 }
+                pileInitialized = true;
 
                 // Seed the non-athlete snowbank with a balanced blanket of settled λs at staggered melt stages
                 for (let s = 0; s < 26; s++) {
@@ -10500,20 +12150,24 @@
 
                         for (let b = 0; b < NUM_PILE_BINS; b++) {
                             const capH = stationMaxCapH[b];
-                            const h = pileHeights[b];
-                            const hL1 = b > 0 ? pileHeights[b - 1] : h;
-                            const hR1 = b < NUM_PILE_BINS - 1 ? pileHeights[b + 1] : h;
-                            const hL2 = b > 1 ? pileHeights[b - 2] : hL1;
-                            const hR2 = b < NUM_PILE_BINS - 2 ? pileHeights[b + 2] : hR1;
-                            const avg = hL2 * 0.14 + hL1 * 0.24 + h * 0.24 + hR1 * 0.24 + hR2 * 0.14;
-                            let nextH = h;
-                            const diff = avg - h;
+                            const baseH = pileBaseHeights[b];
+                            const d = pileHeights[b] - baseH;
+                            const dL1 = b > 0 ? (pileHeights[b - 1] - pileBaseHeights[b - 1]) : d;
+                            const dR1 = b < NUM_PILE_BINS - 1 ? (pileHeights[b + 1] - pileBaseHeights[b + 1]) : d;
+                            const dL2 = b > 1 ? (pileHeights[b - 2] - pileBaseHeights[b - 2]) : dL1;
+                            const dR2 = b < NUM_PILE_BINS - 2 ? (pileHeights[b + 2] - pileBaseHeights[b + 2]) : dR1;
+                            const avgD = dL2 * 0.14 + dL1 * 0.24 + d * 0.24 + dR1 * 0.24 + dR2 * 0.14;
+                            let nextD = d;
+                            const diff = avgD - d;
                             if (Math.abs(diff) > maxSlopeDiff) {
-                                nextH = h + (diff - Math.sign(diff) * maxSlopeDiff) * steepStep;
+                                nextD = d + (diff - Math.sign(diff) * maxSlopeDiff) * steepStep;
                             } else {
-                                nextH = h + diff * gentleStep;
+                                nextD = d + diff * gentleStep;
                             }
-                            nextH = Math.max(0.02, Math.min(capH, nextH - evapStep));
+                            if (nextD > 0.0) {
+                                nextD = Math.max(0.0, nextD - evapStep);
+                            }
+                            const nextH = Math.max(0.04, Math.min(capH, baseH + nextD));
                             pileTempHeights[b] = nextH;
                             if (nextH > maxPileCheck) maxPileCheck = nextH;
                         }
@@ -10948,6 +12602,7 @@
                 mathLayer.applyQualityPreset(level);
                 calisthenicsOverlay.applyQualityPreset(level);
                 ringsOverlay.applyQualityPreset(level);
+                neckChinOverlay.applyQualityPreset(level);
                 syncAllHudState();
             }
 
@@ -11539,7 +13194,10 @@
                 wakeFromIdle();
                 isSnowPileEnabled = !isSnowPileEnabled;
                 if (isSnowPileEnabled) {
-                    refreshStationSnowCaps(isCalisthenicsEnabled && !snowIgnoreAthletes);
+                    refreshStationSnowCaps(true);
+                    for (let b = 0; b < NUM_PILE_BINS; b++) {
+                        pileHeights[b] = Math.max(pileHeights[b], pileBaseHeights[b]);
+                    }
                     snowbankDirtyCounter = 99;
                 }
                 syncAllHudState();
@@ -11693,6 +13351,9 @@
                     if (isCalisthenicsRingsEnabled) {
                         ringsOverlay.ensureBuilt();
                     }
+                    if (isCalisthenicsNeckEnabled) {
+                        neckChinOverlay.ensureBuilt();
+                    }
                 }
                 refreshStationSnowCaps(isCalisthenicsEnabled && !snowIgnoreAthletes);
                 snowbankDirtyCounter = 99;
@@ -11708,13 +13369,26 @@
                 syncAllHudState();
             }
 
+            function triggerToggleCalisthenicsNeck() {
+                wakeFromIdle();
+                isCalisthenicsNeckEnabled = !isCalisthenicsNeckEnabled;
+                if (isCalisthenicsEnabled && isCalisthenicsNeckEnabled) {
+                    neckChinOverlay.ensureBuilt();
+                }
+                refreshStationSnowCaps(isCalisthenicsEnabled && isCalisthenicsNeckEnabled && !snowIgnoreAthletes);
+                snowbankDirtyCounter = 99;
+                syncAllHudState();
+            }
+
             function triggerToggleCalisthenicsStyle() {
                 wakeFromIdle();
                 const nextBlack = !calisthenicsOverlay.config.useBlackFill;
                 calisthenicsOverlay.config.useBlackFill = nextBlack;
                 ringsOverlay.config.useBlackFill = nextBlack;
+                neckChinOverlay.config.useBlackFill = nextBlack;
                 calisthenicsOverlay.applyQualityPreset(currentGraphicsQuality);
                 ringsOverlay.applyQualityPreset(currentGraphicsQuality);
+                neckChinOverlay.applyQualityPreset(currentGraphicsQuality);
                 syncAllHudState();
             }
 
@@ -11735,6 +13409,15 @@
                 syncAllHudState();
             }
 
+            function triggerToggleCalisthenicsNeckSkill() {
+                wakeFromIdle();
+                if (!isCalisthenicsEnabled) isCalisthenicsEnabled = true;
+                if (!isCalisthenicsNeckEnabled) isCalisthenicsNeckEnabled = true;
+                neckChinOverlay.ensureBuilt();
+                neckChinOverlay.cycleSkill();
+                syncAllHudState();
+            }
+
             function triggerToggleCalisthenicsRightSkill() {
                 wakeFromIdle();
                 if (!isCalisthenicsEnabled) isCalisthenicsEnabled = true;
@@ -11748,6 +13431,7 @@
                 const nextDrive = THREE.MathUtils.clamp(parseFloat(val), 0.20, 1.80);
                 calisthenicsOverlay.config.glitchDrive = nextDrive;
                 ringsOverlay.config.glitchDrive = nextDrive;
+                neckChinOverlay.config.glitchDrive = nextDrive;
                 syncAllHudState();
             }
 
@@ -11855,13 +13539,30 @@
                 syncAllHudState();
             }
 
-            // Bind dropdown menu controls
+            function triggerSetCalisthenicsNeckY(val) {
+                wakeFromIdle();
+                neckChinOverlay.config.verticalOffset = THREE.MathUtils.clamp(parseFloat(val), -0.50, 3.00);
+                neckChinOverlay._updateLayout();
+                refreshStationSnowCaps(isCalisthenicsEnabled && isCalisthenicsNeckEnabled && !snowIgnoreAthletes);
+                snowbankDirtyCounter = 99;
+                syncAllHudState();
+            }
+
+            function triggerSetCalisthenicsNeckScale(val) {
+                wakeFromIdle();
+                neckChinOverlay.config.globalScale = THREE.MathUtils.clamp(parseFloat(val), 0.15, 0.85);
+                neckChinOverlay._updateLayout();
+                refreshStationSnowCaps(isCalisthenicsEnabled && isCalisthenicsNeckEnabled && !snowIgnoreAthletes);
+                snowbankDirtyCounter = 99;
+                syncAllHudState();
+            }
+
+            // Wire dropdown controls to handlers
             toggleMainLogoBtn.addEventListener('click', triggerToggleMainLogo);
             toggleThemeBtn.addEventListener('click', triggerToggleTheme);
             distanceSlider.addEventListener('input', (e) => triggerSetTightness(e.target.value));
             radiusSlider.addEventListener('input', (e) => triggerSetRadius(e.target.value));
             bgGlowSlider.addEventListener('input', (e) => triggerSetBgGlow(e.target.value));
-
             toggleBackdropBtn.addEventListener('click', triggerToggleBackdrop);
             toggleBackdropPulseBtn.addEventListener('click', triggerToggleBackdropPulseOnClick);
             backdropPulseSpeedSlider.addEventListener('input', (e) => triggerSetBackdropPulseSpeed(e.target.value));
@@ -11869,7 +13570,6 @@
             backdropSpacingSlider.addEventListener('input', (e) => triggerSetBackdropSpacing(e.target.value));
             backdropBoresightSlider.addEventListener('input', (e) => triggerSetBackdropBoresight(e.target.value));
             backdropGridSlider.addEventListener('input', (e) => triggerSetBackdropGrid(e.target.value));
-
             toggleCalisthenicsBtn.addEventListener('click', triggerToggleCalisthenics);
             toggleCalisthenicsRingsBtn.addEventListener('click', triggerToggleCalisthenicsRings);
             bindRingsXYPad(ringsXyPad);
@@ -11880,9 +13580,13 @@
                 });
             }
             calisthenicsRingsScaleSlider.addEventListener('input', (e) => triggerSetCalisthenicsRingsScale(e.target.value));
+            toggleCalisthenicsNeckBtn.addEventListener('click', triggerToggleCalisthenicsNeck);
+            calisthenicsNeckYSlider.addEventListener('input', (e) => triggerSetCalisthenicsNeckY(e.target.value));
+            calisthenicsNeckScaleSlider.addEventListener('input', (e) => triggerSetCalisthenicsNeckScale(e.target.value));
             toggleCalisthenicsStyleBtn.addEventListener('click', triggerToggleCalisthenicsStyle);
             calisthenicsLeftSkillBtn.addEventListener('click', triggerToggleCalisthenicsLeftSkill);
             calisthenicsRingsSkillBtn.addEventListener('click', triggerToggleCalisthenicsRingsSkill);
+            calisthenicsNeckSkillBtn.addEventListener('click', triggerToggleCalisthenicsNeckSkill);
             calisthenicsRightSkillBtn.addEventListener('click', triggerToggleCalisthenicsRightSkill);
             calisthenicsDriveSlider.addEventListener('input', (e) => triggerSetCalisthenicsDrive(e.target.value));
             calisthenicsSpacingSlider.addEventListener('input', (e) => triggerSetCalisthenicsSpacing(e.target.value));
@@ -12132,6 +13836,41 @@
                         input.addEventListener('input', (e) => triggerSetCalisthenicsRingsScale(e.target.value));
                         pinnedWidgets.calisthenicsRingsScaleSlider = input;
                         wrap.append(lbl, input);
+                    } else if (pinId === 'calisthenicsNeckToggle') {
+                        const btn = document.createElement('button');
+                        btn.dataset.pinnedWidget = 'calisthenicsNeckToggle';
+                        btn.className = 'hover:text-white transition cursor-pointer font-medium px-1';
+                        btn.addEventListener('click', triggerToggleCalisthenicsNeck);
+                        pinnedWidgets.calisthenicsNeckToggle = btn;
+                        wrap.appendChild(btn);
+                    } else if (pinId === 'calisthenicsNeckY') {
+                        const lbl = document.createElement('span');
+                        lbl.textContent = 'MidY';
+                        const input = document.createElement('input');
+                        input.type = 'range';
+                        input.min = '-0.50';
+                        input.max = '3.00';
+                        input.step = '0.05';
+                        input.value = neckChinOverlay.config.verticalOffset;
+                        input.dataset.pinnedWidget = 'calisthenics-neck-y-slider';
+                        input.className = 'hud-slider w-12 cursor-pointer';
+                        input.addEventListener('input', (e) => triggerSetCalisthenicsNeckY(e.target.value));
+                        pinnedWidgets.calisthenicsNeckYSlider = input;
+                        wrap.append(lbl, input);
+                    } else if (pinId === 'calisthenicsNeckScale') {
+                        const lbl = document.createElement('span');
+                        lbl.textContent = 'MidSz';
+                        const input = document.createElement('input');
+                        input.type = 'range';
+                        input.min = '0.15';
+                        input.max = '0.85';
+                        input.step = '0.01';
+                        input.value = neckChinOverlay.config.globalScale;
+                        input.dataset.pinnedWidget = 'calisthenics-neck-scale-slider';
+                        input.className = 'hud-slider w-12 cursor-pointer';
+                        input.addEventListener('input', (e) => triggerSetCalisthenicsNeckScale(e.target.value));
+                        pinnedWidgets.calisthenicsNeckScaleSlider = input;
+                        wrap.append(lbl, input);
                     } else if (pinId === 'calisthenicsStyle') {
                         const btn = document.createElement('button');
                         btn.dataset.pinnedWidget = 'calisthenicsStyle';
@@ -12148,14 +13887,19 @@
                         bT.dataset.pinnedWidget = 'calisthenicsRingsSkill';
                         bT.className = 'mode-btn';
                         bT.addEventListener('click', triggerToggleCalisthenicsRingsSkill);
+                        const bM = document.createElement('button');
+                        bM.dataset.pinnedWidget = 'calisthenicsNeckSkill';
+                        bM.className = 'mode-btn';
+                        bM.addEventListener('click', triggerToggleCalisthenicsNeckSkill);
                         const bR = document.createElement('button');
                         bR.dataset.pinnedWidget = 'calisthenicsRightSkill';
                         bR.className = 'mode-btn';
                         bR.addEventListener('click', triggerToggleCalisthenicsRightSkill);
                         pinnedWidgets.calisthenicsLeftSkill = bL;
                         pinnedWidgets.calisthenicsRingsSkill = bT;
+                        pinnedWidgets.calisthenicsNeckSkill = bM;
                         pinnedWidgets.calisthenicsRightSkill = bR;
-                        wrap.append(bL, bT, bR);
+                        wrap.append(bL, bT, bM, bR);
                     } else if (pinId === 'calisthenicsDrive') {
                         const lbl = document.createElement('span');
                         lbl.textContent = 'Rim';
@@ -12172,7 +13916,7 @@
                         wrap.append(lbl, input);
                     } else if (pinId === 'calisthenicsSpacing') {
                         const lbl = document.createElement('span');
-                        lbl.textContent = 'Span';
+                        lbl.textContent = 'Spread';
                         const input = document.createElement('input');
                         input.type = 'range';
                         input.min = '3.00';
@@ -12186,7 +13930,7 @@
                         wrap.append(lbl, input);
                     } else if (pinId === 'calisthenicsScale') {
                         const lbl = document.createElement('span');
-                        lbl.textContent = 'Size';
+                        lbl.textContent = 'CaliSz';
                         const input = document.createElement('input');
                         input.type = 'range';
                         input.min = '0.18';
@@ -12551,6 +14295,7 @@
                     : 0.0;
                 const leftSkillLabel = plGoal > 0.5 ? 'L: Handstand' : 'L: Planche';
                 const ringsSkillLabel = ringsOverlay.getSkillLabel();
+                const neckSkillLabel = neckChinOverlay.getSkillLabel();
                 const rightSkillLabel = flGoal > 0.5 ? 'R: Back Lever' : 'R: Front Lever';
 
                 const snowColLabel =
@@ -12664,6 +14409,7 @@
 
                     const caliRowOpacity = isCalisthenicsEnabled ? '1' : '0.45';
                     calisthenicsRingsCard.style.opacity = caliRowOpacity;
+                    calisthenicsNeckCard.style.opacity = caliRowOpacity;
                     calisthenicsStyleWrap.style.opacity = caliRowOpacity;
                     calisthenicsSkillsWrap.style.opacity = caliRowOpacity;
                     calisthenicsDriveWrap.style.opacity = caliRowOpacity;
@@ -12713,14 +14459,35 @@
                     calisthenicsRingsScaleReadout.textContent = ringsOverlay.config.globalScale.toFixed(2);
                     calisthenicsRingsScaleReadout.className = `mono font-medium w-10 text-right ${softAccentClass}`;
 
+                    toggleCalisthenicsNeckBtn.textContent = isCalisthenicsNeckEnabled ? '⟘ Neck: ON' : '⟘ Neck: OFF';
+                    toggleCalisthenicsNeckBtn.className = (isCalisthenicsEnabled && isCalisthenicsNeckEnabled)
+                        ? `mode-btn ${softAccentClass} font-medium`
+                        : 'mode-btn text-neutral-500';
+                    if (calisthenicsNeckSubmenu) {
+                        const showNeckSub = isCalisthenicsNeckEnabled;
+                        calisthenicsNeckSubmenu.classList.toggle('hidden', !showNeckSub);
+                        calisthenicsNeckSubmenu.classList.toggle('flex', showNeckSub);
+                    }
+                    calisthenicsNeckYSlider.value = neckChinOverlay.config.verticalOffset;
+                    calisthenicsNeckYReadout.textContent = neckChinOverlay.config.verticalOffset.toFixed(2);
+                    calisthenicsNeckYReadout.className = `mono font-medium w-10 text-right ${softAccentClass}`;
+
+                    calisthenicsNeckScaleSlider.value = neckChinOverlay.config.globalScale;
+                    calisthenicsNeckScaleReadout.textContent = neckChinOverlay.config.globalScale.toFixed(2);
+                    calisthenicsNeckScaleReadout.className = `mono font-medium w-10 text-right ${softAccentClass}`;
+
                     toggleCalisthenicsStyleBtn.textContent = caliStyleLabel;
                     toggleCalisthenicsStyleBtn.className = `mode-btn ${softAccentClass} font-medium`;
 
                     calisthenicsLeftSkillBtn.textContent = leftSkillLabel;
                     calisthenicsRingsSkillBtn.textContent = ringsSkillLabel;
+                    calisthenicsNeckSkillBtn.textContent = neckSkillLabel;
                     calisthenicsRightSkillBtn.textContent = rightSkillLabel;
                     calisthenicsLeftSkillBtn.className = `mode-btn ${softAccentClass} font-medium`;
                     calisthenicsRingsSkillBtn.className = isCalisthenicsRingsEnabled
+                        ? `mode-btn ${softAccentClass} font-medium`
+                        : 'mode-btn text-neutral-500';
+                    calisthenicsNeckSkillBtn.className = isCalisthenicsNeckEnabled
                         ? `mode-btn ${softAccentClass} font-medium`
                         : 'mode-btn text-neutral-500';
                     calisthenicsRightSkillBtn.className = `mode-btn ${softAccentClass} font-medium`;
@@ -12921,12 +14688,21 @@
                     pw.calisthenicsRingsMiniKnob.style.top = `${miniV.toFixed(2)}%`;
                 }
                 if (pw.calisthenicsRingsScaleSlider) pw.calisthenicsRingsScaleSlider.value = ringsOverlay.config.globalScale;
+                if (pw.calisthenicsNeckToggle) {
+                    setBtnText(pw.calisthenicsNeckToggle, isCalisthenicsNeckEnabled ? '⟘ Neck: ON' : '⟘ Neck: OFF');
+                    pw.calisthenicsNeckToggle.className = (isCalisthenicsEnabled && isCalisthenicsNeckEnabled)
+                        ? `hover:text-white transition cursor-pointer ${softAccentClass} font-medium px-1`
+                        : 'hover:text-white transition cursor-pointer text-neutral-500 px-1';
+                }
+                if (pw.calisthenicsNeckYSlider) pw.calisthenicsNeckYSlider.value = neckChinOverlay.config.verticalOffset;
+                if (pw.calisthenicsNeckScaleSlider) pw.calisthenicsNeckScaleSlider.value = neckChinOverlay.config.globalScale;
                 if (pw.calisthenicsStyle) {
                     setBtnText(pw.calisthenicsStyle, caliStyleLabel);
                     pw.calisthenicsStyle.className = `hover:text-white transition cursor-pointer ${softAccentClass} font-medium px-1`;
                 }
                 if (pw.calisthenicsLeftSkill) setBtnText(pw.calisthenicsLeftSkill, leftSkillLabel);
                 if (pw.calisthenicsRingsSkill) setBtnText(pw.calisthenicsRingsSkill, ringsSkillLabel);
+                if (pw.calisthenicsNeckSkill) setBtnText(pw.calisthenicsNeckSkill, neckSkillLabel);
                 if (pw.calisthenicsRightSkill) setBtnText(pw.calisthenicsRightSkill, rightSkillLabel);
                 if (pw.calisthenicsDriveSlider) pw.calisthenicsDriveSlider.value = calisthenicsOverlay.config.glitchDrive;
                 if (pw.calisthenicsSpacingSlider) pw.calisthenicsSpacingSlider.value = calisthenicsOverlay.config.stationSpacing;
@@ -13064,6 +14840,7 @@
             mathLayer.applyQualityPreset(currentGraphicsQuality);
             calisthenicsOverlay.applyQualityPreset(currentGraphicsQuality);
             ringsOverlay.applyQualityPreset(currentGraphicsQuality);
+            neckChinOverlay.applyQualityPreset(currentGraphicsQuality);
             function updatePointerNDC(clientX, clientY) {
                 lastMouseClientX = clientX;
                 lastMouseClientY = clientY;
@@ -13120,10 +14897,11 @@
                 isDraggingOrbit = true;
 
                 if (currentViewMode !== 'blender') {
-                    // 1. Check if clicking a Calisthenics athlete station (corners or ceiling rings) to transition skills
+                    // 1. Check if clicking a Calisthenics athlete station (corners, ceiling rings, or center bar) to transition skills
                     const clickedAthlete = isCalisthenicsEnabled
                         ? (calisthenicsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) ||
-                           (isCalisthenicsRingsEnabled ? ringsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null))
+                           (isCalisthenicsRingsEnabled ? ringsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null) ||
+                           (isCalisthenicsNeckEnabled ? neckChinOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null))
                         : null;
 
                     // 2. Check if clicking inside the central NixOS hexagon (Tux squish/glitch)
@@ -13174,7 +14952,8 @@
                     if (currentViewMode !== 'blender') {
                         const clickedAthlete = isCalisthenicsEnabled
                             ? (calisthenicsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) ||
-                               (isCalisthenicsRingsEnabled ? ringsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null))
+                               (isCalisthenicsRingsEnabled ? ringsOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null) ||
+                               (isCalisthenicsNeckEnabled ? neckChinOverlay.onPointerClick(mouseNDC.x, mouseNDC.y) : null))
                             : null;
 
                         if (!clickedAthlete && isCursorInsideHexagon()) {
@@ -13350,6 +15129,7 @@
                     );
                     calisthenicsOverlay.config.glitchDrive = nextDrive;
                     ringsOverlay.config.glitchDrive = nextDrive;
+                    neckChinOverlay.config.glitchDrive = nextDrive;
                 }
                 if (wheelControlledSliders.has('calisthenicsSpacing')) {
                     calisthenicsOverlay.config.stationSpacing = THREE.MathUtils.clamp(
@@ -13404,6 +15184,26 @@
                     );
                     ringsOverlay._updateLayout();
                 }
+                if (wheelControlledSliders.has('calisthenicsNeckY')) {
+                    neckChinOverlay.config.verticalOffset = THREE.MathUtils.clamp(
+                        neckChinOverlay.config.verticalOffset + dir * 0.12,
+                        -0.50,
+                        3.00
+                    );
+                    neckChinOverlay._updateLayout();
+                    refreshStationSnowCaps(isCalisthenicsEnabled && isCalisthenicsNeckEnabled && !snowIgnoreAthletes);
+                    snowbankDirtyCounter = 99;
+                }
+                if (wheelControlledSliders.has('calisthenicsNeckScale')) {
+                    neckChinOverlay.config.globalScale = THREE.MathUtils.clamp(
+                        neckChinOverlay.config.globalScale + dir * 0.025,
+                        0.15,
+                        0.85
+                    );
+                    neckChinOverlay._updateLayout();
+                    refreshStationSnowCaps(isCalisthenicsEnabled && isCalisthenicsNeckEnabled && !snowIgnoreAthletes);
+                    snowbankDirtyCounter = 99;
+                }
                 syncAllHudState();
                 hudVisDirty = true;
             }, { passive: false });
@@ -13417,6 +15217,7 @@
                 bgUniforms.uAspect.value = window.innerWidth / window.innerHeight;
                 calisthenicsOverlay._updateStationLayout();
                 ringsOverlay._updateLayout();
+                neckChinOverlay._updateLayout();
                 refreshStationSnowCaps(isCalisthenicsEnabled && !snowIgnoreAthletes);
                 snowbankDirtyCounter = 99;
                 hudBarRectDirty = true;
@@ -13608,7 +15409,8 @@
                 const isBackdropDrifting = isBackdropEnabled && mathLayer.flightSpeed > 0.001;
                 const isCalisthenicsBusy = isCalisthenicsEnabled && (
                     calisthenicsOverlay.isActiveOrTransitioning() ||
-                    (isCalisthenicsRingsEnabled && ringsOverlay.isActiveOrTransitioning())
+                    (isCalisthenicsRingsEnabled && ringsOverlay.isActiveOrTransitioning()) ||
+                    (isCalisthenicsNeckEnabled && neckChinOverlay.isActiveOrTransitioning())
                 );
                 const hasAnySceneMotion = isSnowEnabled || isBackdropDrifting || hasActivePulses || isCalisthenicsBusy || isDraggingOrbit;
 
@@ -13681,6 +15483,7 @@
                     camera.updateProjectionMatrix();
                     calisthenicsOverlay._updateStationLayout();
                     ringsOverlay._updateLayout();
+                    neckChinOverlay._updateLayout();
                     refreshStationSnowCaps();
                 }
 
@@ -13781,6 +15584,20 @@
                     ringsOverlay.update(dt, elapsed, mouseNDC, raycaster.ray);
                 } else if (ringsOverlay.rootGroup.visible) {
                     ringsOverlay.rootGroup.visible = false;
+                }
+
+                const targetNeckVis = (isCalisthenicsEnabled && isCalisthenicsNeckEnabled && currentViewMode !== 'blender') ? 1.0 : 0.0;
+                currentNeckVisibility = THREE.MathUtils.lerp(
+                    currentNeckVisibility,
+                    targetNeckVis,
+                    Math.min(1.0, dt * 6.0)
+                );
+                neckChinOverlay.visibilityAlpha = currentNeckVisibility;
+
+                if (currentNeckVisibility > 0.002) {
+                    neckChinOverlay.update(dt, elapsed, mouseNDC, raycaster.ray);
+                } else if (neckChinOverlay.rootGroup.visible) {
+                    neckChinOverlay.rootGroup.visible = false;
                 }
 
                 // --- 2. Update Main 3D NixOS Logo + Tux Centerpiece (Skipped completely when OFF) ---
